@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18251e">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Belajar 4 tenses dasar Bahasa Inggris, berdasarkan buku saku My Little Tenses Book.">
+<title>My Little Tenses Book</title>
+<script>
+try { var t = localStorage.getItem('mltb-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Token warna ---------- */
+:root{
+  --bg:#f1f8f2; --surface:#ffffff; --surface-2:#e6f1e8; --ink:#17281f; --muted:#4d6156; --line:#c9ddce;
+  --brand:#1e6b45; --brand-ink:#ffffff; --focus:#0a58ca;
+  --present:#b8246a; --present-soft:#fde8f1;
+  --cont:#1d7a3a; --cont-soft:#e2f5e6;
+  --past:#8c5700; --past-soft:#fff0c9;
+  --future:#6538b8; --future-soft:#eee7fd;
+  --p-subj:#1359a8; --p-subj-soft:#e1eefc;
+  --p-aux:#a63a14; --p-aux-soft:#fde8df;
+  --p-verb:#08706b; --p-verb-soft:#daf3f1;
+  --p-obj:#4a5568; --p-obj-soft:#e9edf2;
+  --p-time:#7a6000; --p-time-soft:#fbf2c4;
+  --ok:#176b34; --ok-soft:#dff3e4; --bad:#a8231f; --bad-soft:#fde5e3;
+  --radius:14px;
+  --f-display:"Baloo 2","Trebuchet MS",ui-rounded,system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101a15; --surface:#18251e; --surface-2:#213129; --ink:#e9f3ec; --muted:#a9bfb2; --line:#33483d;
+    --brand:#7fd3a4; --brand-ink:#0c2417; --focus:#8ab8ff;
+    --present:#ff94c2; --present-soft:#3b1b2b;
+    --cont:#86dc9b; --cont-soft:#17361f;
+    --past:#ffc65c; --past-soft:#3a2c0c;
+    --future:#c0a6ff; --future-soft:#2a2146;
+    --p-subj:#93c5ff; --p-subj-soft:#172c45;
+    --p-aux:#ffab8c; --p-aux-soft:#40231a;
+    --p-verb:#78dcd5; --p-verb-soft:#123634;
+    --p-obj:#c3cddb; --p-obj-soft:#2a323d;
+    --p-time:#efd45c; --p-time-soft:#37300f;
+    --ok:#85dc9f; --ok-soft:#16351f; --bad:#ffa19c; --bad-soft:#421c1b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101a15; --surface:#18251e; --surface-2:#213129; --ink:#e9f3ec; --muted:#a9bfb2; --line:#33483d;
+  --brand:#7fd3a4; --brand-ink:#0c2417; --focus:#8ab8ff;
+  --present:#ff94c2; --present-soft:#3b1b2b;
+  --cont:#86dc9b; --cont-soft:#17361f;
+  --past:#ffc65c; --past-soft:#3a2c0c;
+  --future:#c0a6ff; --future-soft:#2a2146;
+  --p-subj:#93c5ff; --p-subj-soft:#172c45;
+  --p-aux:#ffab8c; --p-aux-soft:#40231a;
+  --p-verb:#78dcd5; --p-verb-soft:#123634;
+  --p-obj:#c3cddb; --p-obj-soft:#2a323d;
+  --p-time:#efd45c; --p-time-soft:#37300f;
+  --ok:#85dc9f; --ok-soft:#16351f; --bad:#ffa19c; --bad-soft:#421c1b;
+  color-scheme:dark;
+}
+.t-present{--t:var(--present);--t-soft:var(--present-soft)}
+.t-cont{--t:var(--cont);--t-soft:var(--cont-soft)}
+.t-past{--t:var(--past);--t-soft:var(--past-soft)}
+.t-future{--t:var(--future);--t-soft:var(--future-soft)}
+
+/* ---------- Dasar ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,summary,select,input,.marker{touch-action:manipulation}
+button,.tabs a,.marker{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:active:not(:disabled){opacity:.75}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--f-body);overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:700}
+h4{font-size:1.08rem;font-weight:700}
+p{margin:0 0 .8rem;max-width:68ch}
+ul,ol{margin:0 0 .8rem;padding-left:1.25rem}
+li{margin-bottom:.25rem}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+/* ---------- Latar belakang animasi (grid 3D berombak) ---------- */
+#bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:.5rem 1rem;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+.wrap{width:min(1040px,100% - 2rem - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));margin-inline:auto}
+
+/* ---------- Header & tab ---------- */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:.55rem 0}
+.brand{font:800 1.3rem/1.1 var(--f-display);color:var(--brand);margin:0}
+.brand small{display:block;font:500 .75rem/1.4 var(--f-body);color:var(--muted)}
+/* ---------- Tab: pil yang mengembang (gaya komponen ExpandingTabs) ---------- */
+:root{--tab-bar:rgba(255,255,255,.35);--tab-bar-line:rgba(0,0,0,.035);--tab-bar-shine:rgba(255,255,255,.98);--tab-idle:#F8F8FA;--tab-idle-shadow:0 3px 9px rgba(32,32,36,.09),0 1px 1px rgba(32,32,36,.06),inset 0 2px 0 rgba(255,255,255,.92);--tab-on:#FCFCFD;--tab-on-shadow:0 7px 18px rgba(32,32,36,.14),0 1px 2px rgba(32,32,36,.08),inset 0 2px 0 rgba(255,255,255,.98);--tab-ink:#161618;--tab-ring:rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tab-bar:rgba(255,255,255,.025);--tab-bar-line:rgba(255,255,255,.055);--tab-bar-shine:rgba(255,255,255,.16);--tab-idle:#202023;--tab-idle-shadow:0 3px 9px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.035),inset 0 2px 0 rgba(255,255,255,.15);--tab-on:#29292C;--tab-on-shadow:0 7px 18px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06),inset 0 2px 0 rgba(255,255,255,.18);--tab-ink:#F3F3F4;--tab-ring:rgba(255,255,255,.8)}}
+:root[data-theme="dark"]{--tab-bar:rgba(255,255,255,.025);--tab-bar-line:rgba(255,255,255,.055);--tab-bar-shine:rgba(255,255,255,.16);--tab-idle:#202023;--tab-idle-shadow:0 3px 9px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.035),inset 0 2px 0 rgba(255,255,255,.15);--tab-on:#29292C;--tab-on-shadow:0 7px 18px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06),inset 0 2px 0 rgba(255,255,255,.18);--tab-ink:#F3F3F4;--tab-ring:rgba(255,255,255,.8)}
+.tabs{display:flex;align-items:center;gap:.5rem;width:max-content;max-width:100%;margin:0 auto .5rem;padding:6px 6px 8px;border:1px solid var(--tab-bar-line);border-radius:999px;background:var(--tab-bar);box-shadow:inset 0 1px 0 var(--tab-bar-shine);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;display:flex;align-items:center;height:40px;padding:0 11px;border-radius:999px;overflow:hidden;text-decoration:none;color:var(--tab-ink);background:var(--tab-idle);box-shadow:var(--tab-idle-shadow);transition:padding .45s cubic-bezier(.2,.8,.2,1),background-color .3s ease,box-shadow .3s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.tabs a:focus-visible{outline:2px solid var(--tab-ring);outline-offset:2px}
+.tabs .ico{flex:0 0 auto;width:19px;height:19px;opacity:.78;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.tabs .tab-label{display:block;max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:.875rem;letter-spacing:.01em;transition:max-width .45s cubic-bezier(.2,.8,.2,1),margin-left .45s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.tabs a[aria-selected="true"]{padding:0 16px 0 10px;background:var(--tab-on);box-shadow:var(--tab-on-shadow)}
+.tabs a[aria-selected="true"] .tab-label{max-width:12rem;margin-left:.5rem;opacity:1}
+.tabs a[aria-selected="true"] .ico{opacity:1;transform:scale(1.03)}
+@media (hover:hover) and (pointer:fine){.tabs a:not([aria-selected="true"]):hover{transform:scale(1.045)}}
+.tabs a:active{transform:scale(.94)}
+main{padding:1.5rem 0 3rem;display:block;position:relative;z-index:1}
+main:focus{outline:none}
+section.panel>*+*{margin-top:1.5rem}
+
+/* ---------- Komponen ---------- */
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:.4rem .95rem;font-weight:700;min-height:44px}
+@media (hover:hover) and (pointer:fine){.btn:hover:not(:disabled){border-color:var(--brand)}}
+.btn#theme{white-space:nowrap}
+.btn.primary,.btn.primary:hover{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.note{background:var(--surface-2);border-radius:10px;padding:.7rem .9rem;font-size:.93rem}
+.note p:last-child,.box>:last-child,.note>:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.chip{display:inline-block;background:var(--t-soft,var(--surface-2));color:var(--t,var(--ink));border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:.85rem}
+.say{flex:0 0 auto;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);padding:0;vertical-align:middle}
+@media (hover:hover) and (pointer:fine){.say:hover{border-color:var(--brand);color:var(--brand)}}
+.say svg{width:18px;height:18px;fill:currentColor}
+.no-speech .say,.no-speech .speech-hint{display:none}
+.sentence{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.7rem}
+.sentence b{display:block;font-weight:700}
+.sentence span.id{display:block;color:var(--muted);font-size:.92rem}
+.table-wrap{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;padding:.6rem .8rem;color:var(--muted);font-size:.88rem}
+th,td{text-align:left;padding:.55rem .75rem;border-top:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface-2);border-top:0;font-family:var(--f-display);font-size:1rem}
+label.field{display:block;font-weight:700;font-size:.9rem}
+select,input[type="text"],input[type="search"]{display:block;width:100%;margin-top:.25rem;font-size:1rem;font-weight:400;padding:.55rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}
+legend{font-weight:700;font-size:.9rem;padding:0;margin-bottom:.4rem}
+
+/* ---------- Tab 1: selektor di garis waktu ---------- */
+.lead{background:var(--brand);color:var(--brand-ink);border-radius:20px;padding:1.4rem 1.3rem}
+.lead h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+.lead p:last-child{margin:0}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;position:relative}
+/* ---------- Kartu gradien (gaya komponen GradientCard) ---------- */
+.g-gray{--gc-bg:linear-gradient(to bottom right,#f1f5f9,rgba(226,232,240,.5))}
+.g-green{--gc-bg:linear-gradient(to bottom right,#d1fae5,rgba(153,246,228,.5))}
+.g-orange{--gc-bg:linear-gradient(to bottom right,#ffedd5,rgba(253,230,138,.5))}
+.g-purple{--gc-bg:linear-gradient(to bottom right,#f3e8ff,rgba(199,210,254,.5))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .g-gray{--gc-bg:linear-gradient(to bottom right,#1e293b,rgba(51,65,85,.5))}
+  :root:not([data-theme="light"]) .g-green{--gc-bg:linear-gradient(to bottom right,#064e3b,rgba(19,78,74,.5))}
+  :root:not([data-theme="light"]) .g-orange{--gc-bg:linear-gradient(to bottom right,#7c2d12,rgba(120,53,15,.5))}
+  :root:not([data-theme="light"]) .g-purple{--gc-bg:linear-gradient(to bottom right,#3b0764,rgba(30,27,75,.5))}
+  :root:not([data-theme="light"]) .gcard{--gc-ink:#e9f3ec;--gc-muted:rgba(233,243,236,.75);--gc-badge:rgba(16,26,21,.5)}
+  :root:not([data-theme="light"]) .gc-art{opacity:.3}
+}
+:root[data-theme="dark"] .g-gray{--gc-bg:linear-gradient(to bottom right,#1e293b,rgba(51,65,85,.5))}
+:root[data-theme="dark"] .g-green{--gc-bg:linear-gradient(to bottom right,#064e3b,rgba(19,78,74,.5))}
+:root[data-theme="dark"] .g-orange{--gc-bg:linear-gradient(to bottom right,#7c2d12,rgba(120,53,15,.5))}
+:root[data-theme="dark"] .g-purple{--gc-bg:linear-gradient(to bottom right,#3b0764,rgba(30,27,75,.5))}
+:root[data-theme="dark"] .gcard{--gc-ink:#e9f3ec;--gc-muted:rgba(233,243,236,.75);--gc-badge:rgba(16,26,21,.5)}
+:root[data-theme="dark"] .gc-art{opacity:.3}
+.gcard{--gc-ink:#17281f;--gc-muted:rgba(23,40,31,.72);--gc-badge:rgba(255,255,255,.5);position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;min-height:13rem;overflow:hidden;border:0;border-radius:16px;padding:1.5rem;text-align:left;color:var(--gc-ink);background:var(--gc-bg);box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.gc-art{position:absolute;right:-20%;bottom:-20%;width:58%;height:auto;color:var(--t);opacity:.28;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gc-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:.5rem}
+.gc-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;background:var(--gc-badge);padding:.25rem .75rem;font-size:.875rem;font-weight:500;color:var(--gc-ink);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.gc-dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--t)}
+.gc-title{display:block;font:800 1.5rem/1.2 var(--f-display);color:var(--gc-ink);margin-top:.25rem}
+.gc-desc{display:block;max-width:20rem;font-size:.95rem;color:var(--gc-muted)}
+.gc-cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-size:.875rem;font-weight:700;color:var(--gc-ink)}
+.gc-arrow{width:1rem;height:1rem;fill:currentColor;transition:transform .3s ease}
+@media (hover:hover) and (pointer:fine){
+  .gcard:not([aria-pressed="true"]):hover{transform:translateY(-4px) scale(1.03);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+  .gcard:hover .gc-art{transform:scale(1.1) rotate(3deg)}
+  .gcard:hover .gc-arrow{transform:translateX(4px)}
+}
+.gcard[aria-pressed="true"]{box-shadow:0 0 0 3px var(--t),0 10px 25px rgba(0,0,0,.12)}
+.detail{background:var(--surface);border:2px solid var(--t);border-radius:18px;overflow:hidden}
+.detail-head{background:var(--t-soft);padding:1rem 1.2rem}
+.detail-head h3{color:var(--t);font-size:1.7rem;margin:0}
+.detail-body{padding:1.1rem 1.2rem}
+.detail-body>*+*{margin-top:1.2rem}
+.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+/* ---------- Kolom dengan pinggir berpendar (gaya komponen BorderBeam) ---------- */
+@property --beam-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.cols>.box,.cols>.tips,#builder-form{position:relative}
+.cols>.box::after,.cols>.tips::after,#builder-form::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--beam-angle),transparent 0 62%,var(--present) 72%,var(--cont) 80%,var(--past) 88%,var(--future) 94%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:beam-spin 5s linear infinite}
+@keyframes beam-spin{to{--beam-angle:360deg}}
+.three{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.form-card{border:1px solid var(--line);border-top:5px solid var(--t);border-radius:10px;padding:.8rem}
+.formula{display:block;background:var(--t-soft);color:var(--t);border-radius:8px;padding:.45rem .6rem;font-weight:700;margin-bottom:.8rem}
+.tips{background:var(--t-soft);border-radius:var(--radius);padding:.9rem 1.1rem}
+.tips h4{color:var(--t)}
+.tips ul{margin:0}
+tr.tinted th{background:var(--t-soft);color:var(--t)}
+
+/* ---------- Tab 2 ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:.4rem}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:.5rem}
+.subjects button{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:.6rem}
+.subjects button b{display:block;font:800 1.5rem/1.2 var(--f-display);color:var(--p-subj)}
+.subjects button span{font-size:.82rem;color:var(--muted)}
+.subjects button[aria-pressed="true"]{border-color:var(--p-subj);background:var(--p-subj-soft)}
+.subjects button[aria-pressed="true"] span{color:var(--ink)}
+.plural-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.plural{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:.8rem;text-align:center}
+.plural .pic{display:block;font-size:2rem;min-height:3.2rem;letter-spacing:.05em}
+.plural b{display:block;font:700 1.25rem var(--f-display)}
+.plural b mark{background:var(--p-time-soft);color:var(--p-time);border-radius:4px;padding:0 .1em}
+.plural span.hint{font-size:.82rem;color:var(--muted)}
+.plural[aria-pressed="true"]{border-color:var(--brand);background:var(--surface-2)}
+.filterbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-bottom:.75rem}
+.filterbar>label{flex:1 1 220px}
+td .say{margin-left:.25rem}
+td.hl,th.hl{background:var(--p-verb-soft)}
+.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem;padding:0;list-style:none}
+.signals li{background:var(--t-soft);border-left:5px solid var(--t);border-radius:8px;padding:.5rem .7rem;margin:0}
+.signals b{display:block;color:var(--t)}
+.signals span{font-size:.88rem}
+
+/* ---------- Tab 3: balok kalimat ---------- */
+.builder{display:grid;gap:1rem;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start}
+.builder form>label{margin-bottom:.8rem}
+.output>*+*{margin-top:1rem}
+.blocks{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0;list-style:none}
+.blocks li{margin:0;border-radius:12px;border:2px solid var(--c);background:var(--cs);padding:.5rem .8rem;text-align:center;min-width:64px}
+.blocks b{display:block;font:700 1.45rem/1.25 var(--f-display)}
+.blocks b em{font-style:normal;color:var(--c);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.blocks span{display:block;font-size:.76rem;color:var(--c);font-weight:700}
+.b-subj{--c:var(--p-subj);--cs:var(--p-subj-soft)}
+.b-aux{--c:var(--p-aux);--cs:var(--p-aux-soft)}
+.b-verb{--c:var(--p-verb);--cs:var(--p-verb-soft)}
+.b-obj{--c:var(--p-obj);--cs:var(--p-obj-soft)}
+.b-time{--c:var(--p-time);--cs:var(--p-time-soft)}
+.result{border-left:6px solid var(--t);background:var(--t-soft);border-radius:10px;padding:.9rem 1rem}
+.result .en{font:700 1.5rem/1.3 var(--f-display);margin:0}
+.result .tr{margin:.2rem 0 0}
+@keyframes pop{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+.blocks.animate li{animation:pop .25s ease-out both}
+
+/* ---------- Tab 4 ---------- */
+.timeline-svg{display:block;width:100%;max-width:640px;height:auto;margin-inline:auto;font-family:var(--f-body)}
+.marker{cursor:pointer;color:var(--t)}
+.marker .hit{fill:transparent;stroke:transparent;stroke-width:2}
+@media (hover:hover) and (pointer:fine){.marker:hover .hit{fill:var(--t-soft)}}
+.marker[aria-pressed="true"] .hit{fill:var(--t-soft);stroke:var(--t)}
+.marker:focus{outline:none}
+.marker:focus-visible .hit{stroke:var(--focus);stroke-width:4}
+.marker text{fill:var(--ink)}
+.tl-list{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.tl-list button{text-align:left;background:var(--surface);border:2px solid var(--line);border-left:7px solid var(--t);border-radius:10px;padding:.6rem .8rem}
+.tl-list button small{display:block;color:var(--t);font-weight:700}
+.tl-list button[aria-pressed="true"]{background:var(--t-soft);border-color:var(--t)}
+.scene-wrap{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:start}
+.scene{display:block;width:100%;height:auto;border-radius:12px;background:var(--t-soft);color:var(--t);font-family:var(--f-body)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.scene .bob{animation:bob 1.4s ease-in-out 3}
+.choices{display:grid;gap:.5rem}
+.choice{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:.6rem .85rem;min-height:46px}
+@media (hover:hover) and (pointer:fine){.choice:hover:not(:disabled){border-color:var(--brand)}}
+.choice.right{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.feedback{border-radius:12px;padding:.75rem .95rem;margin-top:.8rem}
+.feedback.ok{background:var(--ok-soft);border:2px solid var(--ok)}
+.feedback.bad{background:var(--bad-soft);border:2px solid var(--bad)}
+.feedback:empty{display:none}
+.feedback p:last-child{margin:0}
+
+/* ---------- Tab 5 ---------- */
+.example{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:.75rem}
+.example .q{font-weight:700;font-size:1.08rem;margin:.4rem 0}
+details{border-top:1px dashed var(--line);padding-top:.5rem}
+summary{cursor:pointer;font-weight:700;color:var(--brand);min-height:44px;padding-block:.5rem}
+details[open] summary{margin-bottom:.5rem}
+.answer{background:var(--ok-soft);border-radius:8px;padding:.45rem .7rem;font-weight:700}
+
+/* ---------- Tab 6 ---------- */
+.quiz{max-width:680px}
+progress{width:100%;height:12px;accent-color:var(--brand)}
+.quiz .q{font:700 1.3rem/1.4 var(--f-display);margin:.8rem 0;white-space:pre-line}
+.answer-row{display:flex;gap:.5rem;align-items:flex-end;flex-wrap:wrap}
+.answer-row label{flex:1 1 240px}
+.score{font-variant-numeric:tabular-nums;font:800 3rem/1.1 var(--f-display);color:var(--brand);margin:.3rem 0}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:1.2rem 0 calc(2rem + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.88rem}
+
+@media (max-width:760px){
+  .builder{grid-template-columns:minmax(0,1fr)}
+  .picker{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+}
+@media (max-width:480px){
+  .bar{flex-wrap:nowrap;gap:.5rem;padding:.4rem 0}
+  .brand{font-size:1rem;min-width:0}
+  .brand small{display:none}
+  #theme{font-size:.78rem;padding:.25rem .6rem;min-height:44px;flex-shrink:0}
+  header{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tabs{margin-bottom:.35rem}
+  .gcard{min-height:0;padding:1.25rem}
+  .gc-title{font-size:1.3rem}
+  .marker text{font-size:21px}
+  .marker text+text{font-size:16px}
+  th,td{padding:.45rem .4rem}
+  #verb-table{font-size:.82rem}
+  #verb-table th,#verb-table td{padding:.4rem .22rem}
+  #verb-table .say{display:flex;margin:.2rem 0 0}
+  .no-speech #verb-table .say{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<a class="skip" href="#main" id="skip">Lompat ke isi</a>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1 class="brand">My Little Tenses Book<small>Belajar 4 tenses Bahasa Inggris dengan mudah dan menyenangkan</small></h1>
+      <button type="button" class="btn" id="theme">Tema: Otomatis</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Bagian materi">
+      <a role="tab" id="tab-tenses" href="#tenses" aria-controls="panel-tenses" title="4 Tenses"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm88-24a8,8,0,0,0-8,8V82c-6.35-7.36-12.83-14.45-20.12-21.83a96,96,0,1,0-2,137.7,8,8,0,0,0-11-11.64A80,80,0,1,1,184.54,71.4C192.68,79.64,199.81,87.58,207,96H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,224,56Z"/></svg><span class="tab-label">4 Tenses</span></a>
+      <a role="tab" id="tab-fondasi" href="#fondasi" aria-controls="panel-fondasi" title="Pondasi"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></svg><span class="tab-label">Pondasi</span></a>
+      <a role="tab" id="tab-perakit" href="#perakit" aria-controls="panel-perakit" title="Perakit Kalimat"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M220.27,158.54a8,8,0,0,0-7.7-.46,20,20,0,1,1,0-36.16A8,8,0,0,0,224,114.69V72a16,16,0,0,0-16-16H171.78a35.36,35.36,0,0,0,.22-4,36.11,36.11,0,0,0-11.36-26.24,36,36,0,0,0-60.55,23.62,36.56,36.56,0,0,0,.14,6.62H64A16,16,0,0,0,48,72v32.22a35.36,35.36,0,0,0-4-.22,36.12,36.12,0,0,0-26.24,11.36,35.7,35.7,0,0,0-9.69,27,36.08,36.08,0,0,0,33.31,33.6,35.68,35.68,0,0,0,6.62-.14V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V165.31A8,8,0,0,0,220.27,158.54ZM208,208H64V165.31a8,8,0,0,0-11.43-7.23,20,20,0,1,1,0-36.16A8,8,0,0,0,64,114.69V72h46.69a8,8,0,0,0,7.23-11.43,20,20,0,1,1,36.16,0A8,8,0,0,0,161.31,72H208v32.23a35.68,35.68,0,0,0-6.62-.14A36,36,0,0,0,204,176a35.36,35.36,0,0,0,4-.22Z"/></svg><span class="tab-label">Perakit Kalimat</span></a>
+      <a role="tab" id="tab-timeline" href="#timeline" aria-controls="panel-timeline" title="Timeline"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg><span class="tab-label">Timeline</span></a>
+      <a role="tab" id="tab-contoh" href="#contoh" aria-controls="panel-contoh" title="Contoh Soal"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.69,147.32,64l24-24L216,84.69Z"/></svg><span class="tab-label">Contoh Soal</span></a>
+      <a role="tab" id="tab-latihan" href="#latihan" aria-controls="panel-latihan" title="Latihan"><svg class="ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM224,48V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM208,208V48H48V208H208Z"/></svg><span class="tab-label">Latihan</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <noscript><p class="note">Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p></noscript>
+
+  <!-- 1. 4 Tenses -->
+  <section class="panel" id="panel-tenses" role="tabpanel" aria-labelledby="tab-tenses" hidden>
+    <div class="lead">
+      <h2>Apa itu Tenses?</h2>
+      <p><strong>Tenses</strong> adalah bentuk kalimat yang menunjukkan waktu terjadinya suatu kegiatan atau peristiwa: <strong>sekarang</strong>, <strong>masa lalu</strong>, atau <strong>masa depan</strong>.</p>
+      <p>Bahasa Inggris punya banyak tenses. Kiddy mulai dari 4 tenses dasar dulu.</p>
+    </div>
+    <div>
+      <h3 id="pick-title">Pilih satu tense</h3>
+      <div class="picker" id="picker" role="group" aria-labelledby="pick-title"></div>
+    </div>
+    <div id="tense-detail" aria-live="polite"></div>
+    <div>
+      <h3>Rangkuman: bandingkan 4 tenses</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel rangkuman, bisa digeser">
+        <table id="summary" style="min-width:760px"></table>
+      </div>
+    </div>
+    <div class="note">
+      <h4>Tips Miss Icha</h4>
+      <ul>
+        <li>Gunakan V1, V2, dan <em>will</em> dengan tepat.</li>
+        <li>Ingat: <em>am, is, are</em>; <em>has, have</em>; <em>did</em>; <em>will</em>.</li>
+        <li>Perhatikan <em>time signals</em> untuk menentukan tense.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Pondasi -->
+  <section class="panel" id="panel-fondasi" role="tabpanel" aria-labelledby="tab-fondasi" hidden>
+    <div>
+      <h2>Pondasi kalimat</h2>
+      <p>Sebelum membuat kalimat, kenali empat bahan ini.</p>
+      <div class="jump">
+        <button type="button" class="btn" data-jump="f-subject">7 Subject</button>
+        <button type="button" class="btn" data-jump="f-plural">Singular &amp; Plural</button>
+        <button type="button" class="btn" data-jump="f-verb">Verb</button>
+        <button type="button" class="btn" data-jump="f-time">Time Signals</button>
+      </div>
+    </div>
+
+    <div id="f-subject" tabindex="-1">
+      <h3>7 Subject Pronouns</h3>
+      <p><strong>Subject</strong> adalah orang, hewan, benda, atau sesuatu yang dibicarakan dalam kalimat. Ketuk satu subject untuk melihat pasangannya.</p>
+      <div class="subjects" id="subjects"></div>
+      <div class="box" id="subject-detail" aria-live="polite" style="margin-top:.75rem"></div>
+    </div>
+
+    <div id="f-plural" tabindex="-1">
+      <h3>Singular &amp; Plural</h3>
+      <p><strong>Singular</strong> artinya tunggal (satu). <strong>Plural</strong> artinya jamak (lebih dari satu), umumnya ditambah <strong>-s</strong> atau <strong>-es</strong>.</p>
+      <div class="row" style="margin-bottom:.75rem">
+        <button type="button" class="btn" id="all-single">Semua singular</button>
+        <button type="button" class="btn" id="all-plural">Semua plural</button>
+        <span class="muted">Ketuk kartu untuk mengubah satu menjadi banyak.</span>
+      </div>
+      <div class="plural-grid" id="plurals"></div>
+      <div class="cols" style="margin-top:.75rem">
+        <div class="box"><h4>Contoh kalimat</h4><div id="have-examples"></div></div>
+        <div class="box">
+          <h4>Kapan -s, kapan -es?</h4>
+          <ul>
+            <li>Umumnya tambah <strong>-s</strong>: <em>book → books</em>, <em>cat → cats</em>.</li>
+            <li>Akhiran <em>-s, -sh, -ch, -x</em> ditambah <strong>-es</strong>: <em>bus → buses</em>, <em>box → boxes</em>.</li>
+            <li>Untuk satu benda, pakai <em>a</em>, atau <em>an</em> jika bunyi awalnya vokal: <em>a cat</em>, <em>an apple</em>.</li>
+            <li><em>I, you, we, they</em> memakai <strong>have</strong>. <em>He, she, it</em> memakai <strong>has</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="f-verb" tabindex="-1">
+      <h3>Verb: V1, V2, V3, V-ing</h3>
+      <p><strong>Verb</strong> adalah kata kerja yang menunjukkan kegiatan atau tindakan.</p>
+      <ul>
+        <li><strong>V1</strong>: bentuk pertama atau bentuk dasar.</li>
+        <li><strong>V2</strong>: bentuk kedua, untuk kegiatan di masa lalu.</li>
+        <li><strong>V3</strong>: bentuk ketiga, dipakai dalam bentuk kalimat tertentu.</li>
+        <li><strong>V-ing</strong>: untuk kegiatan yang sedang berlangsung.</li>
+      </ul>
+      <div class="filterbar">
+        <label class="field">Cari kata atau arti
+          <input type="search" id="verb-search" name="cari-kata" placeholder="contoh: went, tidur…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row" role="group" aria-label="Tampilkan bentuk kata kerja" id="verb-forms">
+          <button type="button" class="btn" data-form="all" aria-pressed="true">Semua</button>
+          <button type="button" class="btn" data-form="v1" aria-pressed="false">V1</button>
+          <button type="button" class="btn" data-form="v2" aria-pressed="false">V2</button>
+          <button type="button" class="btn" data-form="v3" aria-pressed="false">V3</button>
+          <button type="button" class="btn" data-form="ing" aria-pressed="false">V-ing</button>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel kata kerja"><table id="verb-table"></table></div>
+      <p class="sr-only" id="verb-count" aria-live="polite"></p>
+      <p class="note" style="margin-top:.75rem"><em>Read</em> ditulis sama di V1, V2, dan V3, tetapi V2 dan V3 dibaca seperti <em>"red"</em>.</p>
+    </div>
+
+    <div id="f-time" tabindex="-1">
+      <h3>Time Signals</h3>
+      <p><strong>Time signals</strong> adalah kata atau keterangan waktu yang membantu kita mengetahui kapan suatu kegiatan terjadi.</p>
+      <div class="row" role="group" aria-label="Saring time signals" id="time-filter" style="margin-bottom:.75rem">
+        <button type="button" class="btn" data-time="all" aria-pressed="true">Semua</button>
+        <button type="button" class="btn" data-time="past" aria-pressed="false">Past</button>
+        <button type="button" class="btn" data-time="present" aria-pressed="false">Present</button>
+        <button type="button" class="btn" data-time="future" aria-pressed="false">Future</button>
+      </div>
+      <ul class="signals" id="signals"></ul>
+      <div class="note" style="margin-top:.75rem">
+        <h4>Tips Miss Icha</h4>
+        <ul>
+          <li><em>Every day</em>: kegiatan sehari-hari.</li>
+          <li><em>Now</em>: kegiatan yang sedang berlangsung.</li>
+          <li><em>Yesterday</em>: kegiatan di masa lalu.</li>
+          <li><em>Tomorrow</em>: kegiatan di masa depan.</li>
+        </ul>
+        <p><em>Always, usually, sometimes</em> biasanya diletakkan sebelum kata kerja: <em>I always eat rice.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Perakit -->
+  <section class="panel" id="panel-perakit" role="tabpanel" aria-labelledby="tab-perakit" hidden>
+    <div>
+      <h2>Perakit kalimat</h2>
+      <p>Pilih bahannya, lalu lihat bagaimana balok-balok kalimat tersusun.</p>
+    </div>
+    <div class="builder">
+      <form class="box" id="builder-form" onsubmit="return false">
+        <label class="field">Tense<select id="b-tense" name="tense"></select></label>
+        <fieldset>
+          <legend>Jenis kalimat</legend>
+          <div class="row" id="b-type">
+            <button type="button" class="btn" data-type="pos" aria-pressed="true">+ Positif</button>
+            <button type="button" class="btn" data-type="neg" aria-pressed="false">− Negatif</button>
+            <button type="button" class="btn" data-type="q" aria-pressed="false">? Tanya</button>
+          </div>
+        </fieldset>
+        <label class="field">Subject<select id="b-subject" name="subject"></select></label>
+        <label class="field">Verb<select id="b-verb" name="verb"></select></label>
+        <label class="field">Object atau keterangan<select id="b-object" name="object"></select></label>
+        <label class="field">Time signal<select id="b-time" name="time-signal"></select></label>
+      </form>
+      <div class="output">
+        <ul class="blocks" id="b-blocks" aria-label="Susunan balok kalimat"></ul>
+        <div id="b-result" aria-live="polite"></div>
+        <div class="box"><h3>Langkah menyusunnya</h3><ol id="b-steps"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Timeline -->
+  <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+    <div>
+      <h2>Garis waktu</h2>
+      <p>Satu kegiatan bisa terjadi kemarin, setiap hari, saat ini, atau besok. Pilih kegiatan, lalu ketuk penanda di garis waktu.</p>
+      <div class="row" role="group" aria-label="Pilih kegiatan" id="activities"></div>
+    </div>
+    <div class="box">
+      <svg class="timeline-svg" id="tl-svg" viewBox="0 0 480 196" role="group" aria-label="Garis waktu: kemarin, setiap hari, sekarang, besok">
+        <path d="M12 122H460" stroke="var(--muted)" stroke-width="3" fill="none"/>
+        <path d="M456 114l14 8-14 8z" fill="var(--muted)"/>
+        <g class="marker t-present" data-tl="present" role="button" tabindex="0" aria-pressed="false" aria-label="Every day, Simple Present">
+          <rect class="hit" x="14" y="4" width="452" height="58" rx="12"/>
+          <text x="240" y="26" text-anchor="middle" font-size="17" font-weight="700">Every day (kebiasaan berulang)</text>
+          <g fill="currentColor">
+            <circle cx="40" cy="46" r="6"/><circle cx="80" cy="46" r="6"/><circle cx="120" cy="46" r="6"/><circle cx="160" cy="46" r="6"/><circle cx="200" cy="46" r="6"/><circle cx="240" cy="46" r="6"/><circle cx="280" cy="46" r="6"/><circle cx="320" cy="46" r="6"/><circle cx="360" cy="46" r="6"/><circle cx="400" cy="46" r="6"/><circle cx="440" cy="46" r="6"/>
+          </g>
+        </g>
+        <g class="marker t-past" data-tl="past" role="button" tabindex="0" aria-pressed="false" aria-label="Yesterday, Simple Past">
+          <rect class="hit" x="14" y="76" width="140" height="116" rx="12"/>
+          <circle cx="84" cy="122" r="15" fill="currentColor"/>
+          <path d="M77 122l5 5 9-10" fill="none" stroke="var(--surface)" stroke-width="3.5"/>
+          <text x="84" y="164" text-anchor="middle" font-size="18" font-weight="700">Yesterday</text>
+          <text x="84" y="187" text-anchor="middle" font-size="15">Past</text>
+        </g>
+        <g class="marker t-cont" data-tl="cont" role="button" tabindex="0" aria-pressed="false" aria-label="Now, Present Continuous">
+          <rect class="hit" x="170" y="76" width="140" height="116" rx="12"/>
+          <path d="M190 122q8-16 17 0t17 0t16 0t17 0t17 0t16 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M240 90v50" stroke="currentColor" stroke-width="4"/>
+          <text x="240" y="164" text-anchor="middle" font-size="18" font-weight="700">Now</text>
+          <text x="240" y="187" text-anchor="middle" font-size="15">sedang terjadi</text>
+        </g>
+        <g class="marker t-future" data-tl="future" role="button" tabindex="0" aria-pressed="false" aria-label="Tomorrow, Simple Future">
+          <rect class="hit" x="326" y="76" width="140" height="116" rx="12"/>
+          <circle cx="396" cy="122" r="15" fill="var(--surface)" stroke="currentColor" stroke-width="4" stroke-dasharray="6 4"/>
+          <text x="396" y="164" text-anchor="middle" font-size="18" font-weight="700">Tomorrow</text>
+          <text x="396" y="187" text-anchor="middle" font-size="15">Future</text>
+        </g>
+      </svg>
+    </div>
+    <div class="tl-list" id="tl-list" role="group" aria-label="Kalimat pada garis waktu"></div>
+    <div class="scene-wrap">
+      <div id="tl-scene" aria-live="polite"></div>
+      <div class="box" id="tl-question"></div>
+    </div>
+    <div class="note">
+      <p><strong>Rangkuman:</strong> Yesterday (Past): <em>I ate.</em> Every day (Present): <em>I eat.</em> Now (Present Continuous): <em>I am eating.</em> Tomorrow (Future): <em>I will eat.</em></p>
+    </div>
+  </section>
+
+  <!-- 5. Contoh soal -->
+  <section class="panel" id="panel-contoh" role="tabpanel" aria-labelledby="tab-contoh" hidden>
+    <div>
+      <h2>Contoh soal dan pembahasan</h2>
+      <p>Coba jawab dulu di dalam hati, baru buka pembahasannya.</p>
+      <div class="row" role="group" aria-label="Saring jenis soal" id="ex-filter">
+        <button type="button" class="btn" data-cat="all" aria-pressed="true">Semua</button>
+        <button type="button" class="btn" data-cat="isi" aria-pressed="false">Lengkapi kalimat</button>
+        <button type="button" class="btn" data-cat="tense" aria-pressed="false">Tebak tense</button>
+        <button type="button" class="btn" data-cat="salah" aria-pressed="false">Perbaiki kesalahan</button>
+      </div>
+    </div>
+    <div id="examples"></div>
+  </section>
+
+  <!-- 6. Latihan -->
+  <section class="panel" id="panel-latihan" role="tabpanel" aria-labelledby="tab-latihan" hidden>
+    <div>
+      <h2>Latihan</h2>
+      <p>Satu ronde berisi 10 soal: pilihan ganda dan isian singkat. Penjelasan muncul setelah setiap jawaban.</p>
+    </div>
+    <div class="box quiz" id="quiz"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Berdasarkan buku saku <em>My Little Tenses Book</em>, disusun oleh Miss Icha Ayu Nur Lailiyah.
+    <div>Web dibuat oleh Alawi.</div>
+    <span class="speech-hint">Tombol pengeras suara memakai suara bawaan perangkat.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= Data ================= */
+var $ = function (s, el) { return (el || document).querySelector(s); };
+var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var store = {
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+function sayBtn(text) {
+  return '<button type="button" class="say" data-say="' + esc(text) + '" aria-label="Dengarkan: ' + esc(text) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8v2.1a6 6 0 0 1 0 11.8V20a8 8 0 0 0 0-16z"/></svg></button>';
+}
+function sentence(en, id) {
+  return '<div class="sentence">' + sayBtn(en) + '<div><b lang="en" translate="no">' + esc(en) + '</b><span class="id">' + esc(id) + '</span></div></div>';
+}
+
+var TENSES = [
+  { key:'present', name:'Simple Present', when:'Every day', short:'Kebiasaan',
+    use:['Kegiatan sehari-hari (<em>daily activities</em>)','Kebiasaan (<em>habits</em>)','Fakta umum (<em>general facts</em>)'],
+    pos:'S + V1(s/es) + O', neg:'S + do/does + not + V1 + O', q:'Do/Does + S + V1 + O?',
+    ex:{ pos:[['I eat rice every day.','Saya makan nasi setiap hari.'],['She reads a book every day.','Dia membaca buku setiap hari.']],
+         neg:[['I do not eat rice every day.','Saya tidak makan nasi setiap hari.'],['She does not read a book every day.','Dia tidak membaca buku setiap hari.']],
+         q:[['Do you eat rice every day?','Apakah kamu makan nasi setiap hari?'],['Does she read a book every day?','Apakah dia membaca buku setiap hari?']] },
+    signals:['every day','every morning','every afternoon','every night','always','usually','sometimes'],
+    tips:['<em>I, You, We, They</em> memakai <strong>V1</strong> dan <strong>do</strong>.','<em>He, She, It</em> memakai <strong>V1 + s/es</strong> dan <strong>does</strong>.','Setelah <strong>does / doesn\'t</strong>, kata kerja kembali ke <strong>V1</strong>.'],
+    extra:'Aturan s/es: umumnya tambah -s (reads). Akhiran -o, -s, -sh, -ch, -x ditambah -es (goes). Konsonan + y menjadi -ies (studies). Kata have menjadi has.',
+    sum:['I eat rice every day.','Saya makan nasi setiap hari.'] },
+  { key:'cont', name:'Present Continuous', when:'Right now', short:'Sedang berlangsung',
+    use:['Kegiatan yang sedang berlangsung saat ini (<em>right now</em>)','Rencana masa depan yang sudah ditentukan (<em>a plan</em>)'],
+    pos:'S + am/is/are + V-ing + O', neg:'S + am/is/are + not + V-ing + O', q:'Am/Is/Are + S + V-ing + O?',
+    ex:{ pos:[['I am reading a book.','Saya sedang membaca buku.'],['She is playing game.','Dia sedang bermain game.']],
+         neg:[['I am not reading a book.','Saya tidak sedang membaca buku.'],['She is not playing game.','Dia tidak sedang bermain game.']],
+         q:[['Am I reading a book?','Apakah saya sedang membaca buku?'],['Is she playing game?','Apakah dia sedang bermain game?']] },
+    signals:['now','right now','at the moment','these days'],
+    tips:['<strong>am</strong> untuk <em>I</em>.','<strong>is</strong> untuk <em>he, she, it</em>.','<strong>are</strong> untuk <em>you, we, they</em>.','Selalu pakai <strong>V-ing</strong>.'],
+    extra:'Contoh rencana: "I am visiting my grandma tomorrow." Dalam Bahasa Inggris baku, "playing game" lebih lazim ditulis "playing a game" atau "playing games".',
+    sum:['I am eating rice now.','Saya sedang makan nasi sekarang.'] },
+  { key:'past', name:'Simple Past', when:'Yesterday', short:'Sudah selesai',
+    use:['Kegiatan yang sudah terjadi di masa lalu','Pengalaman lampau','Kejadian yang sudah selesai'],
+    pos:'S + V2 + O', neg:'S + did not (didn\'t) + V1 + O', q:'Did + S + V1 + O?',
+    ex:{ pos:[['I went to school yesterday.','Saya pergi ke sekolah kemarin.'],['She visited her grandma last week.','Dia mengunjungi neneknya minggu lalu.']],
+         neg:[['I did not go to school yesterday.','Saya tidak pergi ke sekolah kemarin.'],['She didn\'t visit her grandma last week.','Dia tidak mengunjungi neneknya minggu lalu.']],
+         q:[['Did you go to school yesterday?','Apakah kamu pergi ke sekolah kemarin?'],['Did she visit her grandma last week?','Apakah dia mengunjungi neneknya minggu lalu?']] },
+    signals:['yesterday','last night','last week','last month','two days ago','ago','in the past'],
+    tips:['<em>Regular verb</em> (beraturan) ditambah <strong>-ed</strong>: <em>play → played</em>.','<em>Irregular verb</em> (tidak beraturan) memakai bentuk <strong>V2</strong>: <em>go → went, see → saw</em>.','<strong>did / didn\'t</strong> dipakai untuk semua subjek, dan kata kerja kembali ke <strong>V1</strong>.'],
+    sum:['I ate rice yesterday.','Saya makan nasi kemarin.'] },
+  { key:'future', name:'Simple Future', when:'Tomorrow', short:'Akan terjadi',
+    use:['Kegiatan yang akan terjadi di masa depan','Rencana (<em>plan</em>)','Janji (<em>promise</em>)','Prediksi (<em>prediction</em>)'],
+    pos:'S + will + V1 + O', neg:'S + will not (won\'t) + V1 + O', q:'Will + S + V1 + O?',
+    ex:{ pos:[['I will go to the library.','Saya akan pergi ke perpustakaan.'],['She will study English.','Dia akan belajar Bahasa Inggris.']],
+         neg:[['I will not go to the library.','Saya tidak akan pergi ke perpustakaan.'],['She won\'t study English.','Dia tidak akan belajar Bahasa Inggris.']],
+         q:[['Will you go to the library?','Apakah kamu akan pergi ke perpustakaan?'],['Will she study English?','Apakah dia akan belajar Bahasa Inggris?']] },
+    signals:['tomorrow','next week','next month','later','in the future','someday'],
+    tips:['<strong>will</strong> dipakai untuk semua subjek.','Kalimat negatif ditambah <strong>not</strong> (<em>won\'t</em>).','Kalimat tanya meletakkan <strong>will</strong> di depan subjek.'],
+    sum:['I will eat rice tomorrow.','Saya akan makan nasi besok.'] }
+];
+var TENSE = {}; TENSES.forEach(function (t) { TENSE[t.key] = t; });
+
+var SUBJECTS = [
+  { s:'I', id:'Saya', say:'Saya', poss:'my', idPoss:' saya', third:false, be:'am', have:'have' },
+  { s:'You', id:'Kamu / Kalian', say:'Kamu', poss:'your', idPoss:' kamu', third:false, be:'are', have:'have' },
+  { s:'He', id:'Dia (laki-laki)', say:'Dia', poss:'his', idPoss:'nya', third:true, be:'is', have:'has' },
+  { s:'She', id:'Dia (perempuan)', say:'Dia', poss:'her', idPoss:'nya', third:true, be:'is', have:'has' },
+  { s:'It', id:'Dia / Itu (benda atau hewan)', say:'Dia', poss:'its', idPoss:'nya', third:true, be:'is', have:'has' },
+  { s:'We', id:'Kami / Kita', say:'Kami', poss:'our', idPoss:' kami', third:false, be:'are', have:'have' },
+  { s:'They', id:'Mereka', say:'Mereka', poss:'their', idPoss:' mereka', third:false, be:'are', have:'have' }
+];
+
+function V(v1, s, v2, v3, ing, id, regular, objects) { return { v1:v1, s:s, v2:v2, v3:v3, ing:ing, id:id, regular:regular, objects:objects }; }
+var VERBS = [
+  V('eat','eats','ate','eaten','eating','makan',false,[['rice','nasi'],['an apple','sebuah apel']]),
+  V('drink','drinks','drank','drunk','drinking','minum',false,[['water','air'],['milk','susu']]),
+  V('go','goes','went','gone','going','pergi',false,[['to school','ke sekolah'],['to the library','ke perpustakaan']]),
+  V('play','plays','played','played','playing','bermain',true,[['game','game'],['football','sepak bola']]),
+  V('read','reads','read','read','reading','membaca',false,[['a book','buku'],['a story','cerita']]),
+  V('write','writes','wrote','written','writing','menulis',false,[['a letter','surat'],['a story','cerita']]),
+  V('study','studies','studied','studied','studying','belajar',true,[['English','Bahasa Inggris'],['math','matematika']]),
+  V('sleep','sleeps','slept','slept','sleeping','tidur',false,[['',''],['in the bedroom','di kamar']]),
+  V('walk','walks','walked','walked','walking','berjalan',true,[['to school','ke sekolah'],['in the park','di taman']]),
+  V('run','runs','ran','run','running','berlari',false,[['in the park','di taman'],['','']])
+];
+/* "visit" berasal dari contoh kalimat buku, bukan dari tabel 10 kata kerja */
+var BUILDER_VERBS = VERBS.concat([V('visit','visits','visited','visited','visiting','mengunjungi',true,[['{poss} grandma','nenek{idPoss}']])]);
+
+var SIGNALS = [
+  ['every day','setiap hari','present','present'],['every morning','setiap pagi','present','present'],['every afternoon','setiap sore','present','present'],['every night','setiap malam','present','present'],
+  ['always','selalu','present','present'],['usually','biasanya','present','present'],['sometimes','kadang-kadang','present','present'],
+  ['now','sekarang','present','cont'],['right now','saat ini','present','cont'],['at the moment','saat ini','present','cont'],['these days','akhir-akhir ini','present','cont'],
+  ['yesterday','kemarin','past','past'],['last night','tadi malam','past','past'],['last week','minggu lalu','past','past'],['last month','bulan lalu','past','past'],['two days ago','dua hari yang lalu','past','past'],['ago','... yang lalu','past','past'],['in the past','di masa lalu','past','past'],
+  ['tomorrow','besok','future','future'],['next week','minggu depan','future','future'],['next month','bulan depan','future','future'],['later','nanti','future','future'],['in the future','di masa depan','future','future'],['someday','suatu hari nanti','future','future']
+];
+var SIGNAL_ID = {}; SIGNALS.forEach(function (x) { SIGNAL_ID[x[0]] = x[1]; });
+
+/* ================= Tab & tema ================= */
+var TABS = ['tenses','fondasi','perakit','timeline','contoh','latihan'];
+function showTab(focus) {
+  var name = location.hash.slice(1);
+  if (TABS.indexOf(name) < 0) name = 'tenses';
+  TABS.forEach(function (t) {
+    var on = t === name, tab = $('#tab-' + t);
+    tab.setAttribute('aria-selected', on);
+    tab.tabIndex = on ? 0 : -1;
+    $('#panel-' + t).hidden = !on;
+    if (on) {
+      var nav = tab.parentNode;
+      nav.scrollLeft = tab.offsetLeft - nav.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+      document.title = tab.textContent + ' | My Little Tenses Book';
+      if (focus) tab.focus();
+    }
+  });
+}
+var keyNav = false;
+window.addEventListener('hashchange', function () { showTab(keyNav); keyNav = false; window.scrollTo(0, 0); });
+$('.tabs').addEventListener('keydown', function (e) {
+  var tabs = $$('[role="tab"]'), i = tabs.indexOf(document.activeElement), n = null;
+  if (i < 0) return;
+  if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+  else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === 'Home') n = 0;
+  else if (e.key === 'End') n = tabs.length - 1;
+  else if (e.key === ' ') { e.preventDefault(); n = i; }
+  if (n === null) return;
+  e.preventDefault();
+  keyNav = true;
+  if (location.hash === tabs[n].getAttribute('href')) { showTab(true); keyNav = false; }
+  else location.hash = tabs[n].getAttribute('href');
+});
+$('#skip').addEventListener('click', function (e) { e.preventDefault(); $('#main').focus(); });
+
+var THEMES = ['auto','light','dark'], THEME_NAME = { auto:'Otomatis', light:'Terang', dark:'Gelap' };
+var theme = store.get('mltb-theme'); if (THEMES.indexOf(theme) < 0) theme = 'auto';
+function applyTheme() {
+  if (theme === 'auto') { document.documentElement.removeAttribute('data-theme'); store.del('mltb-theme'); }
+  else { document.documentElement.setAttribute('data-theme', theme); store.set('mltb-theme', theme); }
+  $('#theme').textContent = 'Tema: ' + THEME_NAME[theme];
+  $$('meta[name="theme-color"]').forEach(function (m, i) {
+    var dark = theme === 'dark' || (theme === 'auto' && i === 1);
+    m.setAttribute('content', dark ? '#18251e' : '#ffffff');
+  });
+}
+$('#theme').addEventListener('click', function () { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; applyTheme(); });
+
+/* ================= Suara ================= */
+if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') document.documentElement.classList.add('no-speech');
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-say]');
+  if (!b || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(b.getAttribute('data-say'));
+  u.lang = 'en-US'; u.rate = 0.85;
+  speechSynthesis.speak(u);
+});
+
+/* Tombol pilihan tunggal */
+function pressOnly(group, btn) { $$('button', group).forEach(function (x) { x.setAttribute('aria-pressed', x === btn); }); }
+
+/* ================= Tab 1 ================= */
+/* Kartu gradien untuk memilih tense (gaya GradientCard) */
+var GCARD = {
+  present:{ grad:'gray', icon:'<path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/>', desc:'Kebiasaan dan kegiatan sehari-hari, misalnya I eat rice every day.' },
+  cont:{ grad:'green', icon:'<path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/>', desc:'Kegiatan yang sedang berlangsung, misalnya I am reading a book.' },
+  past:{ grad:'orange', icon:'<path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/>', desc:'Kegiatan yang sudah selesai, misalnya I went to school yesterday.' },
+  future:{ grad:'purple', icon:'<path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/>', desc:'Kegiatan yang akan terjadi, misalnya I will go to the library.' }
+};
+var GCARD_ARROW = '<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>';
+$('#picker').innerHTML = TENSES.map(function (t) {
+  var c = GCARD[t.key];
+  return '<button type="button" class="gcard g-' + c.grad + ' t-' + t.key + '" data-tense="' + t.key + '" aria-pressed="false">' +
+    '<svg class="gc-art" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false">' + c.icon + '</svg>' +
+    '<span class="gc-inner"><span class="gc-badge"><span class="gc-dot"></span>' + t.when + '</span>' +
+    '<span class="gc-title">' + t.name + '</span><span class="gc-desc">' + c.desc + '</span></span>' +
+    '<span class="gc-cta">Lihat rumus <svg class="gc-arrow" viewBox="0 0 256 256" aria-hidden="true" focusable="false">' + GCARD_ARROW + '</svg></span>' +
+    '</button>';
+}).join('');
+function showTense(key) {
+  var t = TENSE[key];
+  $$('#picker button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tense === key); });
+  var forms = [['pos','Positif (+)'],['neg','Negatif (−)'],['q','Tanya (?)']].map(function (f) {
+    return '<div class="form-card"><h4>' + f[1] + '</h4><span class="formula" lang="en" translate="no">' + esc(t[f[0]]) + '</span>' + t.ex[f[0]].map(function (x) { return sentence(x[0], x[1]); }).join('') + '</div>';
+  }).join('');
+  $('#tense-detail').innerHTML =
+    '<article class="detail t-' + key + '"><div class="detail-head"><h3>' + t.name + ' Tense</h3></div><div class="detail-body">' +
+    '<div><h4>Kapan digunakan?</h4><ul>' + t.use.map(function (u) { return '<li>' + u + '</li>'; }).join('') + '</ul></div>' +
+    '<div><h4>Rumus dan contoh kalimat</h4><div class="three">' + forms + '</div></div>' +
+    '<div class="cols"><div class="tips"><h4>Tips Miss Icha</h4><ul>' + t.tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+    '<div><h4>Time signals</h4><div class="row">' + t.signals.map(function (s) { return '<span class="chip" title="' + esc(SIGNAL_ID[s]) + '">' + s + '</span>'; }).join('') + '</div>' +
+    '<p class="muted" style="margin-top:.6rem">' + t.signals.map(function (s) { return '<em>' + s + '</em> = ' + SIGNAL_ID[s]; }).join('; ') + '.</p></div></div>' +
+    (t.extra ? '<p class="note">' + esc(t.extra) + '</p>' : '') +
+    '</div></article>';
+}
+$('#picker').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showTense(b.dataset.tense); });
+$('#summary').innerHTML =
+  '<thead><tr><th scope="col">Tense</th><th scope="col">Waktu</th><th scope="col">Fungsi</th><th scope="col">Rumus (+, −, ?)</th><th scope="col">Contoh</th><th scope="col">Time signals</th></tr></thead><tbody>' +
+  TENSES.map(function (t) {
+    var fungsi = { present:'Kebiasaan, kegiatan sehari-hari, fakta', cont:'Sedang berlangsung, rencana pasti', past:'Sudah terjadi di masa lalu', future:'Rencana, janji, prediksi' }[t.key];
+    return '<tr class="tinted t-' + t.key + '"><th scope="row">' + t.name + '</th><td>' + t.when + '</td><td>' + fungsi + '</td><td lang="en" translate="no">' + [t.pos, t.neg, t.q].map(esc).join('<br>') + '</td><td><span lang="en" translate="no">' + t.sum[0] + '</span><br><span class="muted">' + t.sum[1] + '</span></td><td lang="en" translate="no">' + t.signals.slice(0, 3).join(', ') + '</td></tr>';
+  }).join('') + '</tbody>';
+
+/* ================= Tab 2 ================= */
+$$('[data-jump]').forEach(function (b) {
+  b.addEventListener('click', function () { var el = $('#' + b.dataset.jump); el.scrollIntoView(); el.focus({ preventScroll:true }); });
+});
+$('#subjects').innerHTML = SUBJECTS.map(function (s, i) {
+  return '<button type="button" data-i="' + i + '" aria-pressed="false"><b lang="en" translate="no">' + s.s + '</b><span>' + s.id + '</span></button>';
+}).join('');
+function showSubject(i) {
+  var s = SUBJECTS[i];
+  $$('#subjects button').forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); });
+  var low = s.s === 'I' ? 'I' : s.s.toLowerCase();
+  $('#subject-detail').innerHTML =
+    '<h4><span lang="en" translate="no">' + s.s + '</span> = ' + s.id + '</h4>' +
+    '<p>Pasangannya: <span class="chip">' + (s.third ? 'does' : 'do') + '</span> <span class="chip">' + s.be + '</span> <span class="chip">' + s.have + '</span> <span class="chip">did</span> <span class="chip">will</span></p>' +
+    '<div class="cols"><div>' +
+    sentence(s.s + ' ' + (s.third ? 'eats' : 'eat') + ' rice every day.', s.say + ' makan nasi setiap hari.') +
+    sentence(cap(s.be) + ' ' + low + ' eating rice now?', 'Apakah ' + s.say.toLowerCase() + ' sedang makan nasi sekarang?') +
+    '</div><div>' +
+    sentence(s.s + ' ate rice yesterday.', s.say + ' makan nasi kemarin.') +
+    sentence(s.s + ' will eat rice tomorrow.', s.say + ' akan makan nasi besok.') +
+    '</div></div>';
+}
+$('#subjects').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showSubject(+b.dataset.i); });
+
+var NOUNS = [
+  { one:'an apple', many:'apples', end:'s', pic:'🍎', id1:'satu apel', idn:'dua apel' },
+  { one:'a boy', many:'boys', end:'s', pic:'👦', id1:'satu anak laki-laki', idn:'dua anak laki-laki' },
+  { one:'a cat', many:'cats', end:'s', pic:'🐱', id1:'satu kucing', idn:'dua kucing' },
+  { one:'a book', many:'books', end:'s', pic:'📘', id1:'satu buku', idn:'dua buku' },
+  { one:'a bus', many:'buses', end:'es', pic:'🚌', id1:'satu bus', idn:'dua bus' }
+];
+var isMany = NOUNS.map(function () { return false; });
+function renderNouns() {
+  var focused = document.activeElement && document.activeElement.dataset.noun;
+  $('#plurals').innerHTML = NOUNS.map(function (n, i) {
+    var m = isMany[i];
+    var word = m ? n.many.slice(0, -n.end.length) + '<mark>' + n.end + '</mark>' : n.one;
+    return '<button type="button" class="plural" data-noun="' + i + '" aria-pressed="' + m + '">' +
+      '<span class="pic" aria-hidden="true">' + (m ? n.pic + n.pic : n.pic) + '</span><b lang="en" translate="no">' + word + '</b>' +
+      '<span class="hint">' + (m ? 'Plural: ' + n.idn : 'Singular: ' + n.id1) + '</span></button>';
+  }).join('');
+  if (focused !== undefined && focused !== null) { var el = $('[data-noun="' + focused + '"]'); if (el) el.focus(); }
+}
+$('#plurals').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-noun]'); if (!b) return;
+  var i = +b.dataset.noun; isMany[i] = !isMany[i]; renderNouns();
+  if (window.speechSynthesis) { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(isMany[i] ? NOUNS[i].many : NOUNS[i].one); u.lang = 'en-US'; speechSynthesis.speak(u); }
+});
+$('#all-single').addEventListener('click', function () { isMany = isMany.map(function () { return false; }); renderNouns(); });
+$('#all-plural').addEventListener('click', function () { isMany = isMany.map(function () { return true; }); renderNouns(); });
+$('#have-examples').innerHTML =
+  sentence('I have an apple.', 'Saya punya satu apel.') + sentence('I have two apples.', 'Saya punya dua apel.') +
+  sentence('She has a cat.', 'Dia punya satu kucing.') + sentence('She has three cats.', 'Dia punya tiga kucing.');
+
+var verbForm = 'all';
+var FORM_NAME = { v1:'V1', v2:'V2', v3:'V3', ing:'V-ing' };
+function renderVerbs() {
+  var q = $('#verb-search').value.trim().toLowerCase();
+  var cols = verbForm === 'all' ? ['v1','v2','v3','ing'] : verbForm === 'v1' ? ['v1'] : ['v1', verbForm];
+  var list = VERBS.filter(function (v) {
+    if (!q) return true;
+    var fields = verbForm === 'all' ? [v.v1, v.v2, v.v3, v.ing] : [v[verbForm]];
+    return fields.concat(v.id).some(function (f) { return f.indexOf(q) >= 0; });
+  });
+  var hl = function (c) { return c === verbForm ? ' class="hl"' : ''; };
+  $('#verb-table').innerHTML =
+    '<thead><tr>' + cols.map(function (c) { return '<th scope="col"' + hl(c) + '>' + FORM_NAME[c] + '</th>'; }).join('') + '<th scope="col">Arti</th></tr></thead><tbody>' +
+    (list.length ? list.map(function (v) {
+      var spoken = cols.map(function (c) { return v.v1 === 'read' && (c === 'v2' || c === 'v3') ? 'red' : v[c]; }).join(', ');
+      return '<tr>' + cols.map(function (c) { return '<td lang="en" translate="no"' + hl(c) + '>' + (c === 'v1' ? '<strong>' + v[c] + '</strong>' : v[c]) + '</td>'; }).join('') + '<td>' + cap(v.id) + ' ' + sayBtn(spoken) + '</td></tr>';
+    }).join('') : '<tr><td colspan="' + (cols.length + 1) + '">Tidak ada kata yang cocok. Coba kata lain, misalnya "go" atau "makan".</td></tr>') + '</tbody>';
+  $('#verb-count').textContent = list.length + ' kata kerja ditampilkan';
+}
+$('#verb-search').addEventListener('input', renderVerbs);
+$('#verb-forms').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); verbForm = b.dataset.form; renderVerbs(); });
+
+function renderSignals(filter) {
+  $('#signals').innerHTML = SIGNALS.filter(function (s) { return filter === 'all' || s[2] === filter; }).map(function (s) {
+    return '<li class="t-' + s[3] + '"><b lang="en" translate="no">' + s[0] + '</b><span>' + s[1] + '<br>' + TENSE[s[3]].name + '</span></li>';
+  }).join('');
+}
+$('#time-filter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); renderSignals(b.dataset.time); });
+
+/* ================= Tab 3: perakit ================= */
+var B_TIMES = {
+  present:['every day','every morning','every afternoon','every night'],
+  cont:['now','right now','at the moment','these days','tomorrow'],
+  past:['yesterday','last night','last week','last month','two days ago'],
+  future:['tomorrow','next week','next month','later']
+};
+var bType = 'pos';
+function opts(list) { return list.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(''); }
+$('#b-tense').innerHTML = opts(TENSES.map(function (t) { return [t.key, t.name]; }));
+$('#b-subject').innerHTML = opts(SUBJECTS.map(function (s, i) { return [i, s.s + ' (' + s.id + ')']; }));
+$('#b-verb').innerHTML = opts(BUILDER_VERBS.map(function (v, i) { return [i, v.v1 + ' (' + v.id + ')']; }));
+function fillObjects() {
+  var v = BUILDER_VERBS[+$('#b-verb').value], s = SUBJECTS[+$('#b-subject').value], keep = $('#b-object').selectedIndex;
+  $('#b-object').innerHTML = opts(v.objects.map(function (o, i) { return [i, o[0] ? o[0].replace('{poss}', s.poss) : '(tanpa object)']; }));
+  if (keep > 0 && keep < v.objects.length) $('#b-object').selectedIndex = keep;
+}
+function fillTimes() {
+  var t = $('#b-tense').value;
+  $('#b-time').innerHTML = opts(B_TIMES[t].map(function (x) { return [x, x + (t === 'cont' && x === 'tomorrow' ? ' (rencana)' : '')]; }).concat([['', '(tanpa time signal)']]));
+}
+
+/* Tandai akhiran yang ditambahkan pada kata kerja */
+function markSuffix(base, form) {
+  if (base === form) return form;
+  var i = 0;
+  while (i < base.length && base[i] === form[i]) i++;
+  var tail = form.slice(i);
+  if (/ing$/.test(form) && form !== base) { var cut = form.length - 3; if (form === base + base.slice(-1) + 'ing') cut = base.length; return form.slice(0, cut) + '<em>' + form.slice(cut) + '</em>'; }
+  if (/(s|es|ed|ies|ied)$/.test(tail) && i >= base.length - 1) return form.slice(0, i) + '<em>' + tail + '</em>';
+  return '<em>' + form + '</em>';
+}
+
+function build(o) {
+  var t = o.tense, type = o.type, s = o.subject, v = o.verb, time = o.time;
+  var obj = v.objects[o.object] || v.objects[0];
+  var objEn = obj[0].replace('{poss}', s.poss), objId = obj[1].replace('{idPoss}', s.idPoss);
+  var plan = t === 'cont' && time === 'tomorrow';
+  var aux = '';
+  if (t === 'present' && type !== 'pos') aux = s.third ? 'does' : 'do';
+  if (t === 'past' && type !== 'pos') aux = 'did';
+  if (t === 'cont') aux = s.be;
+  if (t === 'future') aux = 'will';
+  var form = v.v1, formName = 'V1';
+  if (t === 'present' && type === 'pos' && s.third) { form = v.s; formName = 'V1 + s/es'; }
+  if (t === 'past' && type === 'pos') { form = v.v2; formName = 'V2'; }
+  if (t === 'cont') { form = v.ing; formName = 'V-ing'; }
+
+  var low = s.s === 'I' ? 'I' : s.s.toLowerCase();
+  var auxLabel = t === 'cont' ? 'Be' : t === 'future' ? 'Will' : 'Auxiliary';
+  var S = { cls:'subj', label:'Subject', text: type === 'q' ? low : s.s };
+  var A = aux ? { cls:'aux', label:auxLabel, text:aux } : null;
+  var N = type === 'neg' ? { cls:'aux', label:'Not', text:'not' } : null;
+  var Vb = { cls:'verb', label:'Verb (' + formName + ')', text:form, html:markSuffix(v.v1, form) };
+  var O = objEn ? { cls:'obj', label:'Object / keterangan', text:objEn } : null;
+  var T = time ? { cls:'time', label:'Time signal', text:time } : null;
+  var parts = (type === 'q' ? [A, S, Vb, O, T] : [S, A, N, Vb, O, T]).filter(Boolean);
+  if (type === 'q') parts[0] = { cls:parts[0].cls, label:parts[0].label, text:cap(parts[0].text) };
+  var end = type === 'q' ? '?' : '.';
+  var en = parts.map(function (p) { return p.text; }).join(' ') + end;
+
+  var short = '';
+  if (type === 'neg') {
+    var c = { do:"don't", does:"doesn't", did:"didn't", will:"won't", is:"isn't", are:"aren't" }[aux];
+    var rest = [form, objEn, time].filter(Boolean).join(' ') + '.';
+    short = aux === 'am' ? "I'm not " + rest : s.s + ' ' + c + ' ' + rest;
+  }
+
+  var mark = t === 'cont' ? (plan ? 'akan' : 'sedang') : t === 'future' ? 'akan' : '';
+  var words = [type === 'q' ? 'Apakah ' + s.say.toLowerCase() : s.say, type === 'neg' ? 'tidak' : '', mark, v.id, objId, time ? SIGNAL_ID[time] : ''];
+  var id = words.filter(Boolean).join(' ') + end;
+
+  var steps = [];
+  var why = {
+    present:'kegiatan rutin, kebiasaan, atau fakta umum', cont: plan ? 'rencana yang sudah ditentukan' : 'kegiatan yang sedang berlangsung',
+    past:'kegiatan yang sudah selesai', future:'kegiatan yang akan terjadi'
+  }[t];
+  steps.push('Tentukan waktunya: <strong>' + TENSE[t].name + '</strong>, karena ini ' + why + '.');
+  steps.push('Rumus ' + { pos:'positif', neg:'negatif', q:'tanya' }[type] + ': <strong>' + esc(TENSE[t][type]) + '</strong>');
+  if (t === 'present') steps.push(s.third ? '<strong>' + s.s + '</strong> termasuk kelompok <em>he, she, it</em>.' + (aux ? ' Pakai <strong>does</strong>.' : ' Kata kerja mendapat <strong>s/es</strong>.') : '<strong>' + s.s + '</strong> termasuk kelompok <em>I, you, we, they</em>.' + (aux ? ' Pakai <strong>do</strong>.' : ' Kata kerja tetap <strong>V1</strong>.'));
+  if (t === 'cont') steps.push('Subjek <strong>' + s.s + '</strong> berpasangan dengan <strong>' + aux + '</strong>.');
+  if (t === 'past') steps.push(aux ? '<strong>did</strong> dipakai untuk semua subjek.' : 'Kalimat positif tidak memakai <em>did</em>. Waktu lampau ditunjukkan oleh <strong>V2</strong>.');
+  if (t === 'future') steps.push('<strong>will</strong> dipakai untuk semua subjek.');
+  var vs;
+  if (formName === 'V-ing') {
+    var rule = v.v1 === 'write' ? 'huruf e di akhir dibuang, lalu tambah -ing' : v.v1 === 'run' ? 'huruf n digandakan, lalu tambah -ing' : 'tambah -ing';
+    vs = 'Ubah kata kerja ke V-ing (' + rule + '): <strong>' + v.v1 + ' → ' + v.ing + '</strong>.';
+  } else if (formName === 'V2') {
+    vs = (v.regular ? 'Kata kerja beraturan, tambah -ed' + (v.v1 === 'study' ? ' (y berubah menjadi i)' : '') : 'Kata kerja tidak beraturan, pakai bentuk V2') + ': <strong>' + v.v1 + ' → ' + v.v2 + '</strong>.';
+  } else if (formName === 'V1 + s/es') {
+    var r = v.v1 === 'go' ? 'tambah -es' : v.v1 === 'study' ? 'y berubah menjadi -ies' : 'tambah -s';
+    vs = 'Untuk ' + s.s + ', ' + r + ': <strong>' + v.v1 + ' → ' + v.s + '</strong>.';
+  } else {
+    vs = 'Pakai bentuk dasar (V1): <strong>' + v.v1 + '</strong>.' + (aux ? ' Setelah <em>' + aux + '</em>, kata kerja tidak diubah.' : '');
+  }
+  steps.push(vs);
+  if (type === 'neg') steps.push('Letakkan <strong>not</strong> setelah <em>' + aux + '</em>.');
+  if (type === 'q') steps.push('Pindahkan <strong>' + cap(aux) + '</strong> ke depan subjek dan akhiri dengan tanda tanya.');
+  if (objEn || time) steps.push('Tambahkan ' + [objEn ? 'object atau keterangan <strong>' + esc(objEn) + '</strong>' : '', time ? 'time signal <strong>' + time + '</strong>' : ''].filter(Boolean).join(' dan ') + ' di bagian akhir.');
+
+  var notes = [];
+  if (objEn === 'game') notes.push('Buku memakai "play game". Dalam Bahasa Inggris baku lebih lazim "play a game" atau "play games".');
+  if (s.s === 'It' && ['read','write','study','visit'].indexOf(v.v1) >= 0) notes.push('Susunan ini benar, tetapi hewan atau benda (It) jarang melakukan kegiatan tersebut.');
+  return { parts:parts, en:en, id:id, short:short, steps:steps, notes:notes };
+}
+
+var lastBlocks = '';
+function renderBuilder() {
+  var t = $('#b-tense').value;
+  var r = build({ tense:t, type:bType, subject:SUBJECTS[+$('#b-subject').value], verb:BUILDER_VERBS[+$('#b-verb').value], object:+$('#b-object').value, time:$('#b-time').value });
+  var ul = $('#b-blocks');
+  var html = r.parts.map(function (p) { return '<li class="b-' + p.cls + '"><b lang="en" translate="no">' + (p.html || esc(p.text)) + '</b><span>' + p.label + '</span></li>'; }).join('');
+  if (html !== lastBlocks) { ul.classList.remove('animate'); void ul.offsetWidth; ul.innerHTML = html; ul.classList.add('animate'); lastBlocks = html; }
+  $('#b-result').innerHTML =
+    '<div class="result t-' + t + '"><div class="sentence" style="margin:0">' + sayBtn(r.en) + '<div><p class="en" lang="en" translate="no">' + esc(r.en) + '</p><p class="tr">' + esc(r.id) + '</p></div></div>' +
+    (r.short ? '<p class="muted" style="margin:.5rem 0 0">Bentuk singkat: <em lang="en" translate="no">' + esc(r.short) + '</em></p>' : '') + '</div>' +
+    r.notes.map(function (n) { return '<p class="note" style="margin-top:.6rem">' + esc(n) + '</p>'; }).join('');
+  $('#b-steps').innerHTML = r.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+}
+$('#b-tense').addEventListener('change', function () { fillTimes(); renderBuilder(); });
+$('#b-subject').addEventListener('change', function () { fillObjects(); renderBuilder(); });
+$('#b-verb').addEventListener('change', function () { $('#b-object').selectedIndex = 0; fillObjects(); renderBuilder(); });
+$('#b-object').addEventListener('change', renderBuilder);
+$('#b-time').addEventListener('change', renderBuilder);
+$('#b-type').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); bType = b.dataset.type; renderBuilder(); });
+
+/* ================= Tab 4: timeline ================= */
+var ACTS = [
+  { label:'Eat rice', pic:'🍚', id:'makan nasi', v1:'eat', v2:'ate', s:'eats', ing:'eating', obj:'rice' },
+  { label:'Read a book', pic:'📖', id:'membaca buku', v1:'read', v2:'read', s:'reads', ing:'reading', obj:'a book' },
+  { label:'Go to school', pic:'🏫', id:'pergi ke sekolah', v1:'go', v2:'went', s:'goes', ing:'going', obj:'to school' },
+  { label:'Study English', pic:'✏️', id:'belajar Bahasa Inggris', v1:'study', v2:'studied', s:'studies', ing:'studying', obj:'English' }
+];
+var ORDER = ['past','present','cont','future'];
+var act = 0, tlKey = 'cont', qCount = 0;
+function tlSentence(key, a) {
+  return {
+    past:['I ' + a.v2 + ' ' + a.obj + ' yesterday.', 'Saya ' + a.id + ' kemarin.'],
+    present:['I ' + a.v1 + ' ' + a.obj + ' every day.', 'Saya ' + a.id + ' setiap hari.'],
+    cont:['I am ' + a.ing + ' ' + a.obj + ' now.', 'Saya sedang ' + a.id + ' sekarang.'],
+    future:['I will ' + a.v1 + ' ' + a.obj + ' tomorrow.', 'Saya akan ' + a.id + ' besok.']
+  }[key];
+}
+function tlQuestions(key, a) {
+  var s = tlSentence(key, a)[0], o = a.obj;
+  /* pilihan pertama selalu jawaban benar; diacak saat ditampilkan */
+  return {
+    past:[
+      { q:'"' + s + '" Kapan kegiatan ini terjadi?', c:['Sudah terjadi kemarin','Sedang terjadi sekarang','Belum terjadi'], why:'Yesterday dan V2 (' + a.v2 + ') menunjukkan kegiatan yang sudah selesai.' },
+      { q:'Mana bentuk negatif dari "' + s + '"?', c:['I did not ' + a.v1 + ' ' + o + ' yesterday.', a.v1 === a.v2 ? 'I do not ' + a.v1 + ' ' + o + ' yesterday.' : 'I did not ' + a.v2 + ' ' + o + ' yesterday.','I will not ' + a.v1 + ' ' + o + ' yesterday.'], why:'Simple Past negatif: did not + V1.' }
+    ],
+    present:[
+      { q:'"' + s + '" Apa maksud kalimat ini?', c:['Kegiatan yang menjadi kebiasaan','Kegiatan yang hanya terjadi saat ini','Kegiatan yang baru akan dimulai besok'], why:'Every day menandakan kegiatan berulang, jadi memakai Simple Present.' },
+      { q:'Jika subjeknya She, kalimat yang benar adalah ...', c:['She ' + a.s + ' ' + o + ' every day.','She ' + a.v1 + ' ' + o + ' every day.','She is ' + a.v1 + ' ' + o + ' every day.'], why:'He, She, It memakai V1 + s/es: ' + a.s + '.' }
+    ],
+    cont:[
+      { q:'Mengapa memakai "am ' + a.ing + '"?', c:['Karena kegiatannya sedang berlangsung','Karena kegiatannya sudah selesai','Karena kegiatannya dilakukan setiap hari'], why:'Now menunjukkan kegiatan yang sedang berlangsung: am/is/are + V-ing.' },
+      { q:'Jika subjeknya They, kalimat yang benar adalah ...', c:['They are ' + a.ing + ' ' + o + ' now.','They is ' + a.ing + ' ' + o + ' now.','They are ' + a.v1 + ' ' + o + ' now.'], why:'They berpasangan dengan are, lalu diikuti V-ing.' }
+    ],
+    future:[
+      { q:'"' + s + '" Apakah kegiatan ini sudah terjadi?', c:['Belum, baru akan terjadi','Sudah, terjadi kemarin','Sedang terjadi sekarang'], why:'Will dan tomorrow menunjukkan masa depan.' },
+      { q:'Mana bentuk tanya yang benar?', c:['Will you ' + a.v1 + ' ' + o + ' tomorrow?','Will you ' + a.ing + ' ' + o + ' tomorrow?','Do you will ' + a.v1 + ' ' + o + ' tomorrow?'], why:'Simple Future tanya: Will + S + V1.' }
+    ]
+  }[key];
+}
+function sceneSvg(key, a) {
+  var art = '', days = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  var cal = function (word, mark) {
+    return '<g><rect x="22" y="40" width="82" height="78" rx="10" fill="var(--surface)" stroke="currentColor" stroke-width="3"/><path d="M22 62h82" stroke="currentColor" stroke-width="3"/><text x="63" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">' + word + '</text>' + mark + '</g>';
+  };
+  var pic = function (cls, x, y, size) { return '<text class="' + cls + '" x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '">' + a.pic + '</text>'; };
+  if (key === 'past') art = cal('Kemarin', '<path d="M45 90l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7"/>') + '<g opacity=".55">' + pic('', 215, 100, 62) + '</g><text x="215" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Sudah selesai</text>';
+  if (key === 'present') {
+    art = days.map(function (d, i) {
+      var x = 13 + i * 43;
+      return '<g><rect x="' + x + '" y="62" width="36" height="52" rx="7" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text x="' + (x + 18) + '" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + d + '</text><text x="' + (x + 18) + '" y="105" text-anchor="middle" font-size="18">' + a.pic + '</text></g>';
+    }).join('') + '<text x="160" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Berulang setiap hari</text>';
+  }
+  if (key === 'cont') art = '<circle cx="63" cy="80" r="36" fill="var(--surface)" stroke="currentColor" stroke-width="4"/><path d="M63 56v24l17 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' + pic('bob', 215, 100, 62) + '<path d="M160 62l-14-8M158 82h-17M270 62l14-8M272 82h17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><text x="215" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Sedang berlangsung</text>';
+  if (key === 'future') art = cal('Besok', '<circle cx="63" cy="90" r="18" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="7 4"/>') + '<ellipse cx="215" cy="76" rx="68" ry="46" fill="var(--surface)" stroke="currentColor" stroke-width="3" stroke-dasharray="9 6"/><circle cx="143" cy="118" r="7" fill="none" stroke="currentColor" stroke-width="3"/>' + pic('', 215, 96, 52) + '<text x="215" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Masih rencana</text>';
+  return '<svg class="scene t-' + key + '" viewBox="0 0 320 160" role="img" aria-label="Ilustrasi: ' + { past:'sudah selesai kemarin', present:'berulang setiap hari', cont:'sedang berlangsung', future:'rencana untuk besok' }[key] + ', ' + a.id + '">' + art + '</svg>';
+}
+function askTimeline() {
+  var list = tlQuestions(tlKey, ACTS[act]), item = list[qCount % list.length];
+  $('#tl-question').innerHTML = '<h3>Cek pemahaman</h3><p>' + esc(item.q) + '</p><div class="choices"></div><div class="feedback" role="status"></div>';
+  var box = $('#tl-question .choices');
+  shuffle(item.c).forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'choice'; b.textContent = c;
+    b.addEventListener('click', function () {
+      var ok = c === item.c[0];
+      $$('.choice', box).forEach(function (x) { x.disabled = true; if (x.textContent === item.c[0]) { x.classList.add('right'); x.textContent = '✓ ' + item.c[0]; } });
+      if (!ok) { b.classList.add('wrong'); b.textContent = '✗ ' + c; }
+      var f = $('#tl-question .feedback');
+      f.className = 'feedback ' + (ok ? 'ok' : 'bad');
+      f.innerHTML = '<p><strong>' + (ok ? 'Benar.' : 'Belum tepat. Jawabannya ditandai hijau.') + '</strong> ' + esc(item.why) + '</p><p><button type="button" class="btn" id="tl-again">Pertanyaan lain</button></p>';
+      $('#tl-again').addEventListener('click', function () { qCount++; askTimeline(); $('#tl-question .choice').focus(); });
+      $('#tl-again').focus();
+    });
+    box.appendChild(b);
+  });
+}
+function renderTimeline() {
+  var a = ACTS[act], s = tlSentence(tlKey, a);
+  $$('.marker').forEach(function (m) { m.setAttribute('aria-pressed', m.dataset.tl === tlKey); });
+  $$('#tl-list button').forEach(function (b) {
+    var k = b.dataset.tl;
+    b.setAttribute('aria-pressed', k === tlKey);
+    b.innerHTML = '<small>' + TENSE[k].name + '</small><span lang="en" translate="no">' + tlSentence(k, a)[0] + '</span>';
+  });
+  $('#tl-scene').innerHTML = sceneSvg(tlKey, a) + '<div class="box t-' + tlKey + '" style="margin-top:.75rem"><p><span class="chip">' + TENSE[tlKey].name + ' Tense</span></p>' + sentence(s[0], s[1]) + '<p>Rumus: <strong lang="en" translate="no">' + esc(TENSE[tlKey].pos) + '</strong></p></div>';
+  askTimeline();
+}
+function pickTimeline(k) { tlKey = k; qCount = 0; renderTimeline(); }
+$('#activities').innerHTML = ACTS.map(function (a, i) { return '<button type="button" class="btn" data-act="' + i + '" aria-pressed="' + (i === 0) + '"><span lang="en" translate="no">' + a.label + '</span></button>'; }).join('');
+$('#activities').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); act = +b.dataset.act; qCount = 0; renderTimeline(); });
+$('#tl-list').innerHTML = ORDER.map(function (k) { return '<button type="button" class="t-' + k + '" data-tl="' + k + '"></button>'; }).join('');
+$('#tl-list').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pickTimeline(b.dataset.tl); });
+$$('.marker').forEach(function (m) {
+  m.addEventListener('click', function () { pickTimeline(m.dataset.tl); });
+  m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTimeline(m.dataset.tl); } });
+});
+
+/* ================= Tab 5: contoh soal ================= */
+var CATS = { isi:'Lengkapi kalimat', tense:'Tebak tense', salah:'Perbaiki kesalahan' };
+var EXAMPLES = [
+  ['isi','Positif (+)','She ___ (read) a book every day.','reads',['"Every day" menunjukkan kebiasaan, jadi Simple Present.','Subjek She memakai V1 + s/es.','read menjadi reads.']],
+  ['isi','Negatif (−)','I ___ (not / go) to school yesterday.','did not go (didn\'t go)',['"Yesterday" menunjukkan Simple Past.','Kalimat negatif memakai did not.','Setelah did not, kata kerja kembali ke V1: go, bukan went.']],
+  ['isi','Tanya (?)','___ they ___ (play) football right now?','Are … playing',['"Right now" menunjukkan Present Continuous.','They berpasangan dengan are, diletakkan di depan subjek.','play menjadi playing.']],
+  ['isi','Positif (+)','We ___ (study) English tomorrow.','will study',['"Tomorrow" menunjukkan masa depan.','Pakai will untuk semua subjek, lalu V1: study.','"are studying" juga bisa jika sudah menjadi rencana pasti (Present Continuous).']],
+  ['isi','Tanya (?)','___ he ___ (drink) milk every morning?','Does … drink',['"Every morning" menunjukkan Simple Present.','He memakai Does di depan subjek.','Setelah Does, kata kerja tetap V1: drink, tanpa -s.']],
+  ['tense','Time signal','They are sleeping at the moment.','Present Continuous Tense',['Cari time signal: "at the moment" berarti saat ini.','Periksa susunannya: are + V-ing (sleeping).','Keduanya cocok dengan Present Continuous.']],
+  ['tense','Time signal','He walked to school two days ago.','Simple Past Tense',['"Two days ago" berarti dua hari yang lalu.','Kata kerja walked adalah V2 (walk + ed).']],
+  ['tense','Time signal','She will write a letter next week.','Simple Future Tense',['"Next week" berarti minggu depan.','Susunannya will + V1 (write).']],
+  ['tense','Time signal','We usually drink milk every morning.','Simple Present Tense',['"Usually" dan "every morning" menunjukkan kebiasaan.','Subjek We memakai V1 tanpa s/es: drink.','Perhatikan: usually diletakkan sebelum kata kerja.']],
+  ['tense','Jebakan','I am visiting my grandma tomorrow.','Present Continuous Tense (rencana)',['"Tomorrow" memang menunjuk masa depan.','Tetapi susunannya am + V-ing, bukan will + V1.','Present Continuous juga dipakai untuk rencana yang sudah ditentukan. Jadi, lihat time signal dan bentuk kalimatnya.']],
+  ['salah','does + V1','She does not reads a book every day.','She does not read a book every day.',['Kesalahan: reads dipakai setelah does not.','Tanda -s sudah dibawa oleh does.','Kata kerja kembali ke V1: read.']],
+  ['salah','did + V2','Did you went to school yesterday?','Did you go to school yesterday?',['Kesalahan: V2 (went) dipakai setelah Did.','Did sudah menunjukkan masa lalu.','Kata kerja kembali ke V1: go.']],
+  ['salah','will + V-ing','He will going to the library.','He will go to the library.',['Kesalahan: V-ing dipakai setelah will.','Rumusnya S + will + V1.','Ubah going menjadi go.']],
+  ['salah','didn\'t + V2','They didn\'t played football last week.','They didn\'t play football last week.',['Kesalahan: played dipakai setelah didn\'t.','Setelah did not, selalu V1: play.']],
+  ['salah','be + V1','I am eat rice now.','I am eating rice now.',['"Now" menunjukkan kegiatan sedang berlangsung.','Setelah am harus V-ing: eating.']],
+  ['salah','Lupa s/es','She eat rice every day.','She eats rice every day.',['"Every day" berarti Simple Present.','Subjek She memakai V1 + s/es: eats.']]
+];
+function renderExamples(cat) {
+  var n = 0;
+  $('#examples').innerHTML = EXAMPLES.filter(function (x) { return cat === 'all' || x[0] === cat; }).map(function (x) {
+    n++;
+    var task = { isi:'Lengkapi kalimat berikut.', tense:'Tense apa yang dipakai?', salah:'Temukan dan perbaiki kesalahannya.' }[x[0]];
+    return '<article class="example"><div class="row"><span class="chip">' + CATS[x[0]] + '</span><span class="muted">' + x[1] + '</span></div>' +
+      '<p style="margin:.5rem 0 0">' + n + '. ' + task + '</p><p class="q" lang="en" translate="no">' + esc(x[2]) + '</p>' +
+      '<details><summary>Lihat pembahasan</summary><p class="answer">Jawaban: ' + esc(x[3]) + '</p><ol>' + x[4].map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></details></article>';
+  }).join('');
+}
+$('#ex-filter').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); renderExamples(b.dataset.cat); });
+
+/* ================= Tab 6: latihan ================= */
+/* Pilihan ganda: pilihan pertama adalah jawaban benar. Isian: daftar jawaban yang diterima. */
+function M(q, c, why) { return { type:'mc', q:q, c:c, why:why }; }
+function F(q, a, why) { return { type:'in', q:q, a:a, why:why }; }
+var BANK = {
+  dasar:[
+    M('Subject pronoun untuk "Mereka" adalah ...', ['They','We','You','It'], 'They = mereka. We = kami/kita.'),
+    M('Kata ganti untuk seekor hewan atau sebuah benda adalah ...', ['It','He','She','They'], 'It dipakai untuk satu benda atau hewan.'),
+    M('Bentuk plural dari "a bus" adalah ...', ['buses','buss','bus','busies'], 'Kata berakhiran -s ditambah -es.'),
+    M('Mana yang singular?', ['an apple','apples','boys','cats'], 'Singular berarti satu: an apple.'),
+    M('"Yesterday" artinya ...', ['kemarin','besok','sekarang','setiap hari'], 'Yesterday menunjuk masa lalu.'),
+    M('Time signal untuk Simple Future adalah ...', ['tomorrow','yesterday','right now','last week'], 'Tomorrow (besok) menunjuk masa depan.'),
+    M('V2 dari "eat" adalah ...', ['ate','eaten','eating','eats'], 'eat, ate, eaten, eating.'),
+    M('"I ___ reading a book."', ['am','is','are','do'], 'am dipakai untuk I.'),
+    M('"She ___ a book every day."', ['reads','read','reading','is read'], 'She memakai V1 + s/es.'),
+    M('Tense untuk kegiatan yang sedang berlangsung adalah ...', ['Present Continuous','Simple Present','Simple Past','Simple Future'], 'Sedang berlangsung: am/is/are + V-ing.'),
+    M('"I ___ go to the library tomorrow."', ['will','did','am','does'], 'Simple Future memakai will + V1.'),
+    F('Tulis V2 dari kata "go".', ['went'], 'go, went, gone, going.'),
+    F('Tulis V-ing dari kata "run".', ['running'], 'Huruf n digandakan: running.'),
+    F('Tulis bentuk plural dari "cat".', ['cats'], 'Umumnya tambah -s.'),
+    F('Subject pronoun untuk "Dia (perempuan)" adalah ...', ['she'], 'She = dia perempuan. He = dia laki-laki.'),
+    F('Lengkapi: "They ___ playing now." (am / is / are)', ['are'], 'are dipakai untuk you, we, they.'),
+    F('Lengkapi: "I ___ (eat) rice yesterday."', ['ate'], 'Yesterday: Simple Past, pakai V2.'),
+    F('Tulis V3 dari kata "write".', ['written'], 'write, wrote, written, writing.'),
+    F('Apa arti "tomorrow" dalam Bahasa Indonesia?', ['besok','esok','esok hari'], 'Tomorrow = besok.')
+  ],
+  lanjutan:[
+    M('Kalimat yang benar adalah ...', ['She does not read a book every day.','She does not reads a book every day.','She do not read a book every day.','She not read a book every day.'], 'He/She/It: does not + V1.'),
+    M('Bentuk tanya dari "She visited her grandma last week." adalah ...', ['Did she visit her grandma last week?','Did she visited her grandma last week?','Does she visit her grandma last week?','Was she visit her grandma last week?'], 'Did + S + V1 + O?'),
+    M('"___ he playing game right now?"', ['Is','Are','Am','Does'], 'He berpasangan dengan is.'),
+    M('Tense pada "I am visiting my grandma tomorrow." adalah ...', ['Present Continuous (rencana)','Simple Future','Simple Present','Simple Past'], 'Susunannya am + V-ing, dipakai untuk rencana yang sudah ditentukan.'),
+    M('Negatif dari "He will study English." adalah ...', ['He won\'t study English.','He willn\'t study English.','He won\'t studies English.','He doesn\'t will study English.'], 'will not disingkat won\'t, lalu V1.'),
+    M('Kalimat yang salah adalah ...', ['Did you went to school yesterday?','I did not go to school yesterday.','I went to school yesterday.','Did you go to school yesterday?'], 'Setelah Did harus V1: go.'),
+    M('"We usually ___ milk every morning."', ['drink','drinks','drank','are drink'], 'We memakai V1 tanpa s/es.'),
+    M('Time signal yang cocok: "She wrote a letter ___."', ['two days ago','tomorrow','right now','next month'], 'wrote adalah V2, jadi butuh waktu lampau.'),
+    M('"My cat ___ every afternoon."', ['sleeps','sleep','sleeping','are sleeping'], '"My cat" bisa diganti It, jadi V1 + s.'),
+    F('Lengkapi: "She ___ (not / read) a book every day."', ['does not read'], 'does not (doesn\'t) + V1.'),
+    F('Lengkapi: "I ___ (not / go) to school yesterday."', ['did not go'], 'did not (didn\'t) + V1.'),
+    F('Lengkapi: "He ___ (study) English every night."', ['studies'], 'Konsonan + y menjadi -ies.'),
+    F('Perbaiki seluruh kalimat: "He will going to the library."', ['he will go to the library'], 'will + V1.'),
+    F('Lengkapi: "We ___ (write) a letter right now."', ['are writing','are writing a letter'], 'We + are + V-ing. Huruf e pada write dibuang.'),
+    F('Lengkapi: "They ___ (not / play) football tomorrow." Gunakan will.', ['will not play'], 'will not (won\'t) + V1.'),
+    F('Perbaiki seluruh kalimat: "Does she reads a book?"', ['does she read a book'], 'Setelah Does, kata kerja kembali ke V1.'),
+    F('Ubah menjadi kalimat tanya: "You ate rice yesterday."', ['did you eat rice yesterday'], 'Did + S + V1 + O?')
+  ]
+};
+var LEVELS = { dasar:'Dasar', lanjutan:'Lanjutan', campuran:'Campuran' };
+var quiz = null, level = 'dasar', memoryBest = {};
+function pickType(pool, type, n) { return shuffle(pool.filter(function (x) { return x.type === type; })).slice(0, n); }
+function makeRound(lv) {
+  if (lv === 'campuran') return shuffle([].concat(pickType(BANK.dasar,'mc',3), pickType(BANK.dasar,'in',2), pickType(BANK.lanjutan,'mc',3), pickType(BANK.lanjutan,'in',2)));
+  var mc = lv === 'dasar' ? 6 : 5;
+  return shuffle([].concat(pickType(BANK[lv],'mc',mc), pickType(BANK[lv],'in',10 - mc)));
+}
+function normalize(s) {
+  return String(s).toLowerCase().replace(/[‘’´`]/g, "'")
+    .replace(/\bwon't\b/g, 'will not').replace(/\b(do|does|did|is|are)n't\b/g, '$1 not')
+    .replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will')
+    .replace(/[.,!?;:"“”]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function isCorrect(item, value) {
+  var v = normalize(value);
+  return item.a.some(function (a) { return normalize(a) === v; });
+}
+function bestScores() {
+  try { var o = JSON.parse(store.get('mltb-best') || '{}'); return o && typeof o === 'object' ? Object.assign({}, memoryBest, o) : memoryBest; } catch (e) { return memoryBest; }
+}
+function bestText(lv) { var b = bestScores()[lv]; return typeof b === 'number' ? b + ' dari 10' : 'belum ada'; }
+function quizStart() {
+  quiz = null;
+  $('#quiz').innerHTML = '<fieldset><legend>Pilih tingkat kesulitan</legend><div class="row" id="levels">' +
+    Object.keys(LEVELS).map(function (k) { return '<button type="button" class="btn" data-level="' + k + '" aria-pressed="' + (k === level) + '">' + LEVELS[k] + '</button>'; }).join('') +
+    '</div></fieldset><p id="best"></p><button type="button" class="btn primary" id="start">Mulai latihan</button>';
+  var show = function () { $('#best').innerHTML = 'Skor terbaik ' + LEVELS[level] + ': <strong>' + bestText(level) + '</strong>'; };
+  show();
+  $('#levels').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pressOnly(this, b); level = b.dataset.level; show(); });
+  $('#start').addEventListener('click', function () { quiz = { level:level, items:makeRound(level), i:0, score:0, wrong:[] }; showQuestion(); });
+}
+function showQuestion() {
+  var item = quiz.items[quiz.i];
+  $('#quiz').innerHTML =
+    '<div class="row" style="justify-content:space-between"><strong>Soal ' + (quiz.i + 1) + ' dari 10</strong><span>' + LEVELS[quiz.level] + ', skor ' + '<span id="score-now">' + quiz.score + '</span></span></div>' +
+    '<progress max="10" value="' + quiz.i + '" aria-label="Kemajuan latihan"></progress>' +
+    '<p class="q" id="q-text" tabindex="-1">' + esc(item.q) + '</p><div id="q-area"></div><div id="q-feedback" role="status"></div>';
+  var area = $('#q-area');
+  if (item.type === 'mc') {
+    area.className = 'choices';
+    shuffle(item.c).forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice'; b.textContent = c; b.dataset.value = c;
+      b.addEventListener('click', function () {
+        $$('.choice', area).forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.value === item.c[0]) { x.classList.add('right'); x.textContent = '✓ ' + x.dataset.value; }
+        });
+        var ok = c === item.c[0];
+        if (!ok) { b.classList.add('wrong'); b.textContent = '✗ ' + c; }
+        grade(ok, c, item.c[0]);
+      });
+      area.appendChild(b);
+    });
+  } else {
+    area.innerHTML = '<form class="answer-row" novalidate><label class="field">Jawabanmu<input type="text" id="q-input" name="jawaban" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button type="submit" class="btn primary">Periksa</button></form><p class="muted" id="q-hint" role="alert"></p>';
+    $('form', area).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = $('#q-input'), value = input.value;
+      if (input.disabled) return;
+      if (!normalize(value)) { $('#q-hint').textContent = 'Tulis jawabanmu dulu, lalu tekan Periksa.'; input.focus(); return; }
+      $('#q-hint').textContent = '';
+      input.disabled = true; $('button', area).disabled = true;
+      grade(isCorrect(item, value), value, item.a[0]);
+    });
+  }
+  $('#q-text').focus({ preventScroll:true });
+}
+function grade(ok, given, answer) {
+  var item = quiz.items[quiz.i], last = quiz.i === 9;
+  if (ok) quiz.score++; else quiz.wrong.push({ q:item.q, given:given, answer:answer, why:item.why });
+  quiz.answered = true;
+  $('#score-now').textContent = quiz.score;
+  $('#q-feedback').innerHTML = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><p><strong>' + (ok ? 'Benar.' : 'Belum tepat. Jawaban yang benar: ' + esc(answer)) + '</strong></p><p>' + esc(item.why) + '</p></div>' +
+    '<p style="margin-top:.8rem"><button type="button" class="btn primary" id="next">' + (last ? 'Lihat hasil' : 'Soal berikutnya') + '</button></p>';
+  $('#next').addEventListener('click', function () { if (last) showResult(); else { quiz.i++; showQuestion(); } });
+  $('#next').focus();
+}
+function showResult() {
+  quiz.answered = false;
+  var prev = bestScores()[quiz.level], record = typeof prev !== 'number' || quiz.score > prev, saved = true;
+  if (record) {
+    var all = Object.assign({}, bestScores()); all[quiz.level] = quiz.score;
+    memoryBest = all; saved = store.set('mltb-best', JSON.stringify(all));
+  }
+  var msg = quiz.score >= 9 ? 'Hebat, kamu sudah menguasai materi ini.' : quiz.score >= 6 ? 'Bagus. Baca lagi pembahasan di bawah, lalu coba sekali lagi.' : 'Terus berlatih. Buka tab 4 Tenses, lalu coba lagi.';
+  $('#quiz').innerHTML = '<h3 id="result-title" tabindex="-1">Hasil latihan ' + LEVELS[quiz.level] + '</h3><p class="score">' + quiz.score + ' / 10</p><p>' + msg + '</p>' +
+    '<p>' + (record ? '<strong>Ini skor terbaikmu.</strong>' : 'Skor terbaik: <strong>' + prev + ' dari 10</strong>.') + (saved ? '' : ' Browser ini tidak mengizinkan penyimpanan, jadi skor hilang saat halaman ditutup.') + '</p>' +
+    (quiz.wrong.length ? '<h4>Yang perlu dipelajari lagi</h4><ul>' + quiz.wrong.map(function (w) { return '<li>' + esc(w.q) + '<br>Jawabanmu: ' + esc(w.given) + '<br>Jawaban benar: <strong>' + esc(w.answer) + '</strong>. ' + esc(w.why) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="row"><button type="button" class="btn primary" id="again">Main lagi</button><button type="button" class="btn" id="change">Ganti tingkat</button></div>';
+  $('#again').addEventListener('click', function () { quiz = { level:quiz.level, items:makeRound(quiz.level), i:0, score:0, wrong:[] }; showQuestion(); });
+  $('#change').addEventListener('click', function () { quizStart(); $('#levels [aria-pressed="true"]').focus(); });
+  $('#result-title').focus();
+}
+
+window.addEventListener('beforeunload', function (e) {
+  if (quiz && quiz.answered) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ================= Latar belakang ================= */
+/* Grid 3D berombak dari komponent WaveText. Warna mengikuti tema aktif:
+   gelap = #020204 dengan garis ungu, terang = #f8fafc dengan garis indigo. */
+function initBackground() {
+  var canvas = document.getElementById('bg-canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var width = 0, height = 0, offset = 0, lowPower = false, last = 0;
+  var mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function draw() {
+    var dark = isDark();
+    var gridColor = dark ? '168, 85, 247' : '99, 102, 241';
+    var fov = 350, gridCols = 32, gridRows = 28, cellWidth = 120, cellDepth = 80;
+
+    ctx.fillStyle = dark ? '#020204' : '#f8fafc';
+    ctx.fillRect(0, 0, width, height);
+
+    var horizonY = height * 0.45 + mouse.y * 0.3;
+
+    for (var r = 0; r < gridRows; r++) {
+      var z1 = r * cellDepth - (offset % cellDepth);
+      var z2 = (r + 1) * cellDepth - (offset % cellDepth);
+      if (z1 <= 10) continue;
+
+      var scale1 = fov / z1, scale2 = fov / z2;
+      var y1 = horizonY + z1 * scale1 * 0.15;
+      var y2 = horizonY + z2 * scale2 * 0.15;
+      var alpha = Math.min(1, Math.pow(r / gridRows, 1.8));
+
+      ctx.strokeStyle = 'rgba(' + gridColor + ', ' + (alpha * (dark ? 0.35 : 0.25)) + ')';
+      ctx.lineWidth = 1;
+
+      /* Segmen horizontal */
+      ctx.beginPath();
+      for (var c = -gridCols / 2; c <= gridCols / 2; c++) {
+        var xWorld = c * cellWidth + mouse.x * (1 - r / gridRows);
+        var wave = Math.sin(c * 0.3 + offset * 0.03) * 15 * (r / gridRows);
+        var xScreen = width / 2 + xWorld * scale1;
+        var yScreen = y1 - wave * scale1;
+        if (c === -gridCols / 2) ctx.moveTo(xScreen, yScreen);
+        else ctx.lineTo(xScreen, yScreen);
+      }
+      ctx.stroke();
+
+      /* Garis vertikal perspektif */
+      if (r < gridRows - 1) {
+        for (var k = -gridCols / 2; k <= gridCols / 2; k++) {
+          var xWorld1 = k * cellWidth + mouse.x * (1 - r / gridRows);
+          var xWorld2 = k * cellWidth + mouse.x * (1 - (r + 1) / gridRows);
+          var wave1 = Math.sin(k * 0.3 + offset * 0.03) * 15 * (r / gridRows);
+          var wave2 = Math.sin(k * 0.3 + offset * 0.03) * 15 * ((r + 1) / gridRows);
+          ctx.beginPath();
+          ctx.moveTo(width / 2 + xWorld1 * scale1, y1 - wave1 * scale1);
+          ctx.lineTo(width / 2 + xWorld2 * scale2, y2 - wave2 * scale2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* Pendar garis horizon */
+    var gradient = ctx.createLinearGradient(0, horizonY - 2, 0, horizonY + 20);
+    gradient.addColorStop(0, 'rgba(' + gridColor + ', 0.8)');
+    gradient.addColorStop(1, 'rgba(' + gridColor + ', 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, horizonY - 2, width, 22);
+  }
+
+  function resize() {
+    /* Layar kecil (HP): resolusi lebih rendah dan ±30 fps supaya hemat baterai */
+    lowPower = window.innerWidth <= 760;
+    var dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    /* setTransform (bukan scale) supaya skala tidak menumpuk setiap resize */
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduce) draw();
+  }
+
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min(ts - last, 100);
+    if (lowPower && dt < 30) { requestAnimationFrame(frame); return; }
+    last = ts;
+    var k = dt / 16.67; /* kecepatan tetap walau frame rate berubah */
+    var lerp = 1 - Math.pow(0.92, k);
+    offset += 1.5 * k;
+    mouse.x += (mouse.targetX - mouse.x) * lerp;
+    mouse.y += (mouse.targetY - mouse.y) * lerp;
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (reduce) {
+    /* Pengguna minta gerak dikurangi: cukup satu gambar diam, ikut tema saat diganti */
+    var redraw = function () { setTimeout(draw, 0); };
+    document.getElementById('theme').addEventListener('click', redraw);
+    if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  } else {
+    window.addEventListener('pointermove', function (e) {
+      mouse.targetX = (e.clientX - width / 2) * 0.5;
+      mouse.targetY = (e.clientY - height / 2) * 0.5;
+    });
+    requestAnimationFrame(frame);
+  }
+}
+
+/* ================= Mulai ================= */
+applyTheme();
+showTense('present');
+showSubject(0);
+renderNouns();
+renderVerbs();
+renderSignals('all');
+fillObjects(); fillTimes(); renderBuilder();
+renderTimeline();
+renderExamples('all');
+quizStart();
+showTab(false);
+initBackground();
+})();
+</script>
+</body>
+</html>
